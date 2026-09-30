@@ -1,125 +1,136 @@
-/* main.js */
+/* main.js — tema, navbar, menu mobile, scroll-spy, acordeão, reveal e CV */
 
 document.addEventListener("DOMContentLoaded", () => {
-  /* ── THEME TOGGLE ── */
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ── TEMA ── (o valor inicial já foi aplicado no <head>) */
   const themeToggle = document.getElementById("themeToggle");
-  const themeIcon = document.getElementById("themeIcon");
-  const html = document.documentElement;
+  const themeMeta = document.querySelectorAll('meta[name="theme-color"]');
 
-  const savedTheme = localStorage.getItem("bc-theme") || "dark";
-  html.setAttribute("data-theme", savedTheme);
-  themeIcon.textContent = savedTheme === "dark" ? "☀" : "☽";
+  const syncThemeColor = (theme) => {
+    const color = theme === "dark" ? "#0E1116" : "#F5F2E9";
+    themeMeta.forEach((m) => m.setAttribute("content", color));
+  };
 
-  themeToggle.addEventListener("click", () => {
-    const current = html.getAttribute("data-theme");
-    const next = current === "dark" ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    localStorage.setItem("bc-theme", next);
-    themeIcon.textContent = next === "dark" ? "☀" : "☽";
+  syncThemeColor(root.getAttribute("data-theme"));
+
+  themeToggle?.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    syncThemeColor(next);
+    try {
+      localStorage.setItem("bc-theme", next);
+    } catch (e) {}
   });
 
-  /* ── MOBILE MENU ── */
+  // Enquanto o usuário não escolher, acompanha o sistema
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem("bc-theme");
+    } catch (err) {}
+    if (saved) return;
+    const theme = e.matches ? "dark" : "light";
+    root.setAttribute("data-theme", theme);
+    syncThemeColor(theme);
+  });
+
+  /* ── NAVBAR: vira pill flutuante ao rolar ── */
+  const header = document.getElementById("siteHeader");
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ── MENU MOBILE ── */
   const menuBtn = document.getElementById("menuBtn");
-  const navMobile = document.getElementById("navMobile");
+  const mobileMenu = document.getElementById("mobileMenu");
 
-  menuBtn.addEventListener("click", () => {
-    navMobile.classList.toggle("open");
+  const setMenu = (open) => {
+    menuBtn.setAttribute("aria-expanded", String(open));
+    mobileMenu.hidden = !open;
+    document.body.classList.toggle("menu-open", open);
+  };
+
+  menuBtn?.addEventListener("click", () => {
+    setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
   });
 
-  // Close on link click
-  navMobile.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => navMobile.classList.remove("open"));
+  mobileMenu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      menuBtn.focus();
+    }
   });
 
-  /* ── ACTIVE NAV LINK on SCROLL ── */
-  const sections = document.querySelectorAll("section[id], div[id]");
-  const navLinks = document.querySelectorAll(".nav-links a, .nav-mobile a");
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => {
+    if (e.matches) setMenu(false);
+  });
 
-  const observer = new IntersectionObserver(
+  /* ── SCROLL-SPY ── */
+  const navLinks = document.querySelectorAll(".nav-links a");
+  const spyTargets = [...navLinks]
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  const spy = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) => {
-            link.style.color = "";
-            if (link.getAttribute("href") === "#" + entry.target.id) {
-              link.style.color = "var(--text-primary)";
-            }
-          });
-        }
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((a) => {
+          const active = a.getAttribute("href") === "#" + entry.target.id;
+          a.classList.toggle("is-active", active);
+          if (active) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
       });
     },
-    { rootMargin: "-40% 0px -55% 0px" },
+    { rootMargin: "-45% 0px -50% 0px" },
   );
+  spyTargets.forEach((s) => spy.observe(s));
 
-  sections.forEach((s) => observer.observe(s));
-
-  /* ── PROJECT FILTER ── */
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const projectRows = document.querySelectorAll(".project-row");
-
-  filterBtns.forEach((btn) => {
+  /* ── ACORDEÃO (FAQ) ── */
+  document.querySelectorAll(".acc-btn").forEach((btn) => {
+    const panel = document.getElementById(btn.getAttribute("aria-controls"));
     btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      const filter = btn.getAttribute("data-filter");
-      projectRows.forEach((row) => {
-        if (filter === "all" || row.getAttribute("data-category") === filter) {
-          row.classList.remove("hidden");
-        } else {
-          row.classList.add("hidden");
-        }
-      });
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      panel.classList.toggle("is-open", open);
     });
   });
 
-  /* ── SCROLL REVEAL ── */
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = "1";
-          entry.target.style.transform = "translateY(0)";
+  /* ── REVEAL AO ROLAR ── */
+  const reveals = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
           revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 },
-  );
-
-  const revealTargets = document.querySelectorAll(
-    ".project-row, .exp-item, .edu-item, .sobre-grid, .skills-layout",
-  );
-
-  revealTargets.forEach((el) => {
-    el.style.opacity = "0";
-    el.style.transform = "translateY(18px)";
-    el.style.transition = "opacity 0.5s ease, transform 0.5s ease";
-    revealObserver.observe(el);
-  });
-
-  /* ── MARQUEE PAUSE on HOVER ── */
-  const marqueeWrap = document.querySelector(".hero-marquee-wrap");
-  if (marqueeWrap) {
-    marqueeWrap.addEventListener("mouseenter", () => {
-      marqueeWrap.classList.add("paused");
-    });
-    marqueeWrap.addEventListener("mouseleave", () => {
-      marqueeWrap.classList.remove("paused");
-    });
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+    );
+    reveals.forEach((el) => revealObserver.observe(el));
   }
 
-  /* ── NAV SHADOW on SCROLL ── */
-  const nav = document.getElementById("nav");
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (window.scrollY > 20) {
-        nav.style.borderBottomColor = "var(--border-md)";
-      } else {
-        nav.style.borderBottomColor = "var(--border)";
-      }
-    },
-    { passive: true },
-  );
+  /* ── CURRÍCULO ──
+     Coloque os PDFs em /cv e troque data-ready para "true" no index.html */
+  const cvLink = document.getElementById("cvLink");
+  const updateCv = (lang) => {
+    if (!cvLink || cvLink.dataset.ready !== "true") return;
+    cvLink.href = lang === "en" ? cvLink.dataset.cvEn : cvLink.dataset.cvPt;
+    cvLink.hidden = false;
+  };
+  updateCv(window.currentLang);
+  document.addEventListener("langchange", (e) => updateCv(e.detail.lang));
+
+  /* ── ANO NO RODAPÉ ── */
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 });
