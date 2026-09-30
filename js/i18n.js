@@ -1,305 +1,272 @@
-/* i18n.js — PT-BR and EN-US translations */
+/* i18n.js — PT-BR (padrão, lido do próprio HTML) e EN-US.
+   O português é a fonte da verdade: fica escrito no index.html.
+   Aqui ficam só as traduções em inglês, com as mesmas chaves de data-i18n. */
 
-const translations = {
-  pt: {
-    "nav.about": "Sobre",
-    "nav.skills": "Skills",
-    "nav.projects": "Projetos",
-    "nav.experience": "Experiência",
-    "nav.contact": "Contato",
+const en = {
+  "meta.title": "Bruno Coelho — Backend Developer · Java & Spring Boot",
+  "meta.description":
+    "Bruno Coelho — Analytics Engineer moving into Java backend. Java, Spring Boot and SQL with a focus on APIs, data modeling and data quality.",
 
-    "hero.available": "Disponível para novas oportunidades",
-    "hero.roleData": "Analista de Dados",
-    "hero.roleEng": "Engenheiro de Software",
-    "hero.tagline":
-      "5+ anos construindo soluções com dados.<br/>Hoje, construindo os sistemas que os sustentam.",
-    "hero.cta.projects": "Ver Projetos",
-    "hero.cta.contact": "Falar comigo",
-    "hero.cta.cv": "Baixar CV",
-    "hero.stack": "Stack atual",
+  "a11y.skip": "Skip to content",
+  "a11y.nav": "Main",
+  "a11y.lang": "Switch language to Portuguese",
+  "a11y.theme": "Toggle light/dark theme",
+  "a11y.menu": "Open menu",
+  "a11y.marquee": "Technologies",
 
-    "about.title": "Sobre mim",
-    "about.lead": "Técnico por natureza, engenheiro por escolha.",
-    "about.p1":
-      "Comecei minha carreira mergulhado em dados — construindo pipelines, modelando bancos, transformando números em decisões de negócio. Ao longo de mais de 5 anos, aprendi que entender profundamente os dados exige também entender os sistemas que os produzem e consomem.",
-    "about.p2":
-      "Essa percepção me levou a uma transição intencional para a Engenharia de Software. Não estou começando do zero — estou evoluindo. Trago comigo maturidade técnica, capacidade analítica e a rara habilidade de enxergar o problema antes de escrever a solução.",
-    "about.p3":
-      "Hoje, com foco em Java e Spring Boot, construo APIs, sistemas e serviços com a mesma disciplina que sempre apliquei à análise de dados: clareza, performance e impacto real.",
-    "about.stat1": "anos em dados",
-    "about.stat2": "empresas",
-    "about.stat3": "graduações",
-    "about.stat4": "queries SQL",
-    "about.from": "Dados",
-    "about.to": "Engenharia",
+  "nav.projects": "Projects",
+  "nav.about": "About",
+  "nav.stack": "Stack",
+  "nav.experience": "Experience",
+  "nav.contact": "Contact",
+  "nav.cv": "Résumé",
 
-    "skills.title": "Skills",
-    "skills.eng.tag": "Foco principal",
-    "skills.eng.title": "Engenharia de Software",
-    "skills.data.tag": "Background sólido",
-    "skills.data.title": "Dados & Analytics",
-    "skills.bridge":
-      "Diferencial único: entendo profundamente os dois lados — sei construir a API e saber exatamente quais dados ela precisa expor e por quê.",
+  "hero.status": "Open to opportunities",
+  "hero.eyebrow": "Backend Developer · Java",
+  "hero.title": "I build <em>Java</em> backends with a data engineer’s mindset.",
+  "hero.sub":
+    "Analytics Engineer moving into backend. Production-grade Java, Spring Boot and SQL — focused on APIs, data modeling and data quality.",
+  "hero.cta.projects": "See projects",
+  "hero.cta.contact": "Get in touch",
+  "hero.meta.baseLabel": "Based in",
+  "hero.meta.remote": "Remote",
+  "hero.meta.nowLabel": "Now",
+  "hero.meta.now": "Analytics Engineer @ Equatorial Energia",
+  "hero.photoAlt": "Portrait of Bruno Coelho in a dark t-shirt, looking to the side",
+  "hero.caption": "Bruno Coelho — trained in data, backend by choice.",
 
-    "projects.title": "Projetos",
-    "projects.filter.all": "Todos",
-    "projects.filter.eng": "Java / Backend",
-    "projects.filter.data": "Dados",
-    "projects.filter.bridge": "Dados + Eng.",
-    "projects.type.java": "Java · Backend",
-    "projects.type.data": "Dados · Analytics",
-    "projects.type.bridge": "Dados + Engenharia",
-    "projects.featured": "Destaque",
-    "projects.demo": "Demo ↗",
-    "projects.p1.title": "CRUD com JDBC Puro",
-    "projects.p1.desc":
-      "Aplicação de console em Java para estudo aprofundado da API JDBC sem uso de ORM: conexão com MySQL via Docker, CRUD completo de duas entidades relacionadas (Producer/Anime) com PreparedStatement, além de exploração de RowSet, transações, CallableStatement e metadados de banco.",
-    "projects.p2.title": "Data Analytics API",
-    "projects.p2.desc":
-      "Pipeline de dados em Python processando dados de vendas + API Java expondo os resultados analíticos em tempo real. Une os dois mundos em uma solução end-to-end.",
-    "projects.p3.title": "Board de Tarefas com Java",
-    "projects.p3.desc":
-      "Aplicação de console em Java para gerenciamento de boards de tarefas no estilo Kanban, com foco no estudo aprofundado da API JDBC sem uso de ORM: conexão com MySQL via Docker, persistência de quatro entidades relacionadas (Board, Coluna, Card e Bloqueio) com PreparedStatement, controle transacional manual (commit/rollback), versionamento do schema com Liquibase e regras de negócio para mover, bloquear, desbloquear e cancelar cards entre as colunas.",
-    "projects.p4.title": "Pipeline de Dados com Airflow",
-    "projects.p4.desc":
-      "Pipeline automatizado processando +2M registros/dia, com orquestração via Airflow, transformações dbt e dashboards no Power BI. Redução de 60% no tempo de atualização.",
+  "projects.eyebrow": "Projects",
+  "projects.title": "Proof before promises.",
+  "projects.lead":
+    "Java projects focused on what holds a backend together: data access, transactions and versioned schemas. Each one links to the code on GitHub.",
+  "projects.type.java": "Java · Backend",
+  "projects.type.bridge": "Data + Engineering",
+  "projects.type.data": "Data · Analytics",
+  "projects.code": "View code",
+  "projects.profile": "View on GitHub",
 
-    "exp.title": "Experiência",
-    "exp.present": "Presente",
-    "exp.e1.role": "Analista de Dados Sênior",
-    "exp.e1.b1":
-      "Liderança e gerenciamento de projetos analíticos internos com métodos ágeis, garantindo entregas de alto valor e sinergia entre times.",
-    "exp.e1.b2":
-      "Desenvolvimento de dashboards dinâmicos e relatórios estratégicos para a alta gestão, traduzindo dados complexos em insights acionáveis.",
-    "exp.e1.b3":
-      "Diagnóstico e otimização de fluxos de trabalho via Matriz RACI, SIPOC e mapeamento de processos, elevando a maturidade de dados das áreas.",
-    "exp.e1.b4":
-      "Estruturação de POPs, Normas e documentação de indicadores, assegurando confiabilidade e consistência das métricas organizacionais.",
-    "exp.e2.role": "Analista de Dados Pleno",
-    "exp.e2.b1":
-      "Desenvolvimento e implementação de bancos de dados, fluxos de coleta e estratégias de integração de fontes primárias e secundárias.",
-    "exp.e2.b2":
-      "Interpretação de dados via métodos estatísticos, gerando relatórios de progresso e análises preditivas para suporte à decisão.",
-    "exp.e2.b3":
-      "Domínio na extração e manutenção de dados no TOTVS RM, garantindo integridade dos dados de negócio em sistemas legados.",
-    "exp.e3.role": "Estagiário de Desenvolvimento de Software",
-    "exp.e3.b1":
-      "Criação de APIs RESTful robustas e desenvolvimento de sistemas alinhados aos objetivos de negócio, com foco em código testável e escalável.",
-    "exp.e3.b2":
-      "Participação ativa em times ágeis (Scrum), colaborando em Planning, Daily e Review com entregas preditivas e alinhamento com stakeholders.",
-    "exp.e3.b3":
-      "Automação da Governança de EHS via Power BI, Power Apps, Infield, Forms e SharePoint, reduzindo trabalho operacional de diversas áreas.",
-    "exp.e4.role": "Engenheiro Civil",
-    "exp.e4.b1":
-      "Desenvolvimento e manutenção de dashboards de controle e automatização de processos manuais com Power Query.",
-    "exp.e4.b2":
-      "Monitoramento de escopo, controle documental e apontamento de não conformidades, mitigando retrabalhos e custos extras.",
-    "exp.e4.b3":
-      "Elaboração de orçamentos complexos e levantamento de quantitativos para planejamento estratégico do portfólio de projetos.",
+  "projects.p1.viz.column": "Column",
+  "projects.p1.viz.block": "Block",
+  "projects.p1.title": "Kanban Task Board with JDBC",
+  "projects.p1.problem":
+    "How do you move, block and cancel cards across columns without ever leaving the database in an inconsistent state?",
+  "projects.p1.d1":
+    "Four related entities — Board, Column, Card and Block — persisted with <code>PreparedStatement</code>, no ORM.",
+  "projects.p1.d2":
+    "Manual transaction control (<code>commit</code>/<code>rollback</code>) around every business rule.",
+  "projects.p1.d3": "Schema versioned with Liquibase and MySQL running in Docker.",
 
-    "edu.title": "Formação",
-    "edu.ongoing": "Em andamento",
-    "edu.done": "Concluído",
-    "edu.e1.title": "MBA em Engenharia de Software",
-    "edu.e1.year": "Conclusão prevista: 2027",
-    "edu.e2.title": "Graduação em Engenharia Civil",
-    "edu.e3.title": "Graduação em Ciência e Tecnologia",
+  "projects.p2.viz.tx": "Transactions",
+  "projects.p2.title": "Plain JDBC CRUD",
+  "projects.p2.problem": "Understand what an ORM does under the hood before trusting one.",
+  "projects.p2.d1":
+    "Full CRUD for two related entities (Producer and Anime) using <code>PreparedStatement</code>.",
+  "projects.p2.d2":
+    "Hands-on with <code>RowSet</code>, <code>CallableStatement</code>, transactions and database metadata.",
+  "projects.p2.d3": "MySQL in Docker, Maven build and logging with Log4j2.",
 
-    "contact.title": "Contato",
-    "contact.lead": "Vamos conversar?",
-    "contact.desc":
-      "Estou aberto a conversas sobre vagas de Engenharia de Software (foco Java) e oportunidades na área de dados. Se quiser trocar uma ideia, basta entrar em contato.",
+  "projects.p3.viz.s1": "Sales data",
+  "projects.p3.viz.s2": "Python pipeline",
+  "projects.p3.viz.s3": "Analytical tables",
+  "projects.p3.viz.s4": "Java API · REST",
+  "projects.p3.title": "Data Analytics API",
+  "projects.p3.problem":
+    "Deliver the output of a data pipeline to whoever needs it — through an API, not a spreadsheet.",
+  "projects.p3.d1": "Python pipeline processing sales data.",
+  "projects.p3.d2": "Java API exposing the analytical results for other systems to consume.",
+  "projects.p3.d3": "Bridges both worlds in a single end-to-end solution.",
 
-    "footer.copy": "Feito por @brunucoelho · 2026",
-  },
+  "projects.p4.viz.rows": "records/day",
+  "projects.p4.viz.time": "refresh time",
+  "projects.p4.title": "Data Pipeline with Airflow",
+  "projects.p4.problem": "Slow, manual data refreshes feeding day-to-day decisions.",
+  "projects.p4.d1": "Automated pipeline processing more than 2 million records per day.",
+  "projects.p4.d2": "Orchestrated with Airflow, with dbt transformations on BigQuery.",
+  "projects.p4.d3": "Cut Power BI dashboard refresh time by 60%.",
 
-  en: {
-    "nav.about": "About",
-    "nav.skills": "Skills",
-    "nav.projects": "Projects",
-    "nav.experience": "Experience",
-    "nav.contact": "Contact",
+  "method.eyebrow": "How I build",
+  "method.title": "Engineering with a data person’s discipline.",
+  "method.c1.title": "Understand the layer before the abstraction",
+  "method.c1.text":
+    "Before JPA, I studied plain JDBC: connections, transactions and <code>PreparedStatement</code>. I know what the ORM generates under the hood — and when it gets in the way.",
+  "method.c2.title": "Model first, code second",
+  "method.c2.text":
+    "Years of data modeling taught me to start from the schema: entities, relationships and integrity. The code comes after — and the schema is versioned.",
+  "method.c3.title": "Documentation and traceability",
+  "method.c3.text":
+    "I’ve written SOPs, standards and metric documentation. In code, that becomes a clear README, recorded decisions and logs that actually help.",
 
-    "hero.available": "Open to new opportunities",
-    "hero.roleData": "Data Analyst",
-    "hero.roleEng": "Software Engineer",
-    "hero.tagline":
-      "5+ years building data solutions.<br/>Now, building the systems that sustain them.",
-    "hero.cta.projects": "View Projects",
-    "hero.cta.contact": "Get in touch",
-    "hero.cta.cv": "Download CV",
-    "hero.stack": "Current stack",
+  "about.eyebrow": "About",
+  "about.title": "I’m not starting from scratch. I’m changing layers.",
+  "about.p1":
+    "I started out in civil engineering, where automating spreadsheets and dashboards became my favorite shortcut. Moving into data was a small step: I modeled databases, built pipelines and turned numbers into decisions for the leadership of a power distribution company.",
+  "about.p2":
+    "Along the way, I noticed that the data problems costing the most time were born in the systems that produced the data. That’s why I’m deliberately moving into backend: with Java and Spring Boot, I want to build those systems right from the source — with the same focus on clarity, integrity and impact I’ve always brought to data.",
+  "about.facts.eduLabel": "Education",
+  "about.facts.edu":
+    "B.S. in Science &amp; Technology and B.S. in Civil Engineering (UFMA) · MBA in Software Engineering (USP/Esalq, in progress)",
+  "about.facts.baseLabel": "Based in",
+  "about.facts.base": "Goiânia, Brazil — open to remote",
+  "about.facts.focusLabel": "Current focus",
+  "about.facts.focus": "Java, Spring Boot, REST APIs and relational modeling",
+  "about.stat1": "first dashboards and automations, back in civil engineering",
+  "about.stat2": "companies — from construction and mining to energy",
+  "about.stat3": "degrees: two bachelor’s and an MBA in Software Engineering",
 
-    "about.title": "About",
-    "about.lead": "Technical by nature, engineer by choice.",
-    "about.p1":
-      "I started my career deep in data — building pipelines, modeling databases, turning numbers into business decisions. Over more than 5 years, I learned that truly understanding data also requires understanding the systems that produce and consume it.",
-    "about.p2":
-      "That insight led me to an intentional transition into Software Engineering. I'm not starting from scratch — I'm evolving. I bring with me technical maturity, analytical capability, and the rare ability to understand the problem before writing the solution.",
-    "about.p3":
-      "Today, focused on Java and Spring Boot, I build APIs, systems, and services with the same discipline I've always applied to data analysis: clarity, performance, and real impact.",
-    "about.stat1": "years in data",
-    "about.stat2": "companies",
-    "about.stat3": "degrees",
-    "about.stat4": "SQL queries",
-    "about.from": "Data",
-    "about.to": "Engineering",
+  "stack.eyebrow": "Stack",
+  "stack.title": "What I use — and what I’m learning.",
+  "stack.legend.used": "used in projects / at work",
+  "stack.legend.study": "currently learning",
+  "stack.backend.desc": "The Java ecosystem, from data access to the API.",
+  "stack.data.title": "Data",
+  "stack.data.desc": "Where I have the most mileage: modeling, SQL and pipelines.",
+  "stack.infra.title": "Infra &amp; tooling",
+  "stack.infra.desc": "What gets the code running and the team moving.",
+  "stack.tag.oop": "OOP · Streams",
+  "stack.tag.rest": "REST APIs",
+  "stack.tag.sql": "Advanced SQL",
+  "stack.tag.modeling": "Data modeling",
 
-    "skills.title": "Skills",
-    "skills.eng.tag": "Main focus",
-    "skills.eng.title": "Software Engineering",
-    "skills.data.tag": "Strong background",
-    "skills.data.title": "Data & Analytics",
-    "skills.bridge":
-      "Unique advantage: I understand both sides deeply — I can build the API and know exactly what data it needs to expose and why.",
+  "exp.eyebrow": "Experience",
+  "exp.title": "From construction sites to the backend.",
+  "exp.present": "Present",
+  "exp.e1.role": "Analytics Engineer",
+  "exp.e1.b1":
+    "Led internal analytics projects using Scrum, coordinating deliveries between business and data teams.",
+  "exp.e1.b2":
+    "Built dashboards and strategic reports for senior leadership, turning complex data into actionable metrics.",
+  "exp.e1.b3":
+    "Mapped and redesigned workflows (RACI, SIPOC), raising the data maturity of business units.",
+  "exp.e1.b4":
+    "Structured SOPs, standards and metric documentation, keeping indicators consistent and traceable.",
+  "exp.e2.role": "Data Analyst (Mid-level)",
+  "exp.e2.b1":
+    "Modeled and implemented databases, data collection flows and the integration of primary and secondary sources.",
+  "exp.e2.b2":
+    "Applied statistical methods to produce progress reports and predictive analyses for decision support.",
+  "exp.e2.b3":
+    "Extracted and maintained data from TOTVS RM, ensuring business data integrity in a legacy system.",
+  "exp.e3.role": "Software Development Intern",
+  "exp.e3.b1":
+    "Developed RESTful APIs and business-aligned systems, with a focus on testable, scalable code.",
+  "exp.e3.b2":
+    "Worked in a Scrum team (Planning, Daily, Review) with predictable deliveries and stakeholder alignment.",
+  "exp.e3.b3":
+    "Automated EHS governance with Power BI, Power Apps, Infield, Forms and SharePoint, reducing manual work across several areas.",
+  "exp.e4.role": "Civil Engineer",
+  "exp.e4.b1": "Automated manual processes and maintained control dashboards with Power Query and Power BI.",
+  "exp.e4.b2":
+    "Tracked scope and document control, flagging non-conformities to prevent rework and extra costs.",
+  "exp.e4.b3": "Prepared budgets and quantity surveys to plan the construction project portfolio.",
 
-    "projects.title": "Projects",
-    "projects.filter.all": "All",
-    "projects.filter.eng": "Java / Backend",
-    "projects.filter.data": "Data",
-    "projects.filter.bridge": "Data + Eng.",
-    "projects.type.java": "Java · Backend",
-    "projects.type.data": "Data · Analytics",
-    "projects.type.bridge": "Data + Engineering",
-    "projects.featured": "Featured",
-    "projects.demo": "Demo ↗",
-    "projects.p1.title": "Pure JDBC CRUD",
-    "projects.p1.desc":
-      "Java console application for an in-depth study of the JDBC API without using an ORM: MySQL connection via Docker, complete CRUD operations for two related entities (Producer/Anime) using PreparedStatement, as well as exploration of RowSet, transactions, CallableStatement, and database metadata.",
-    "projects.p2.title": "Data Analytics API",
-    "projects.p2.desc":
-      "Python data pipeline processing sales data + Java API exposing analytical results in real-time. Bridges both worlds in an end-to-end solution.",
-    "projects.p3.title": "Task Board with Java",
-    "projects.p3.desc":
-      "Java console application for managing Kanban-style task boards, focused on an in-depth study of the JDBC API without any ORM: connection to MySQL via Docker, persistence of four related entities (Board, Column, Card and Block) with PreparedStatement, manual transaction control (commit/rollback), database schema versioning with Liquibase, and business rules to move, block, unblock and cancel cards across columns.",
-    "projects.p4.title": "Data Pipeline with Airflow",
-    "projects.p4.desc":
-      "Automated pipeline processing 2M+ records/day, with Airflow orchestration, dbt transformations, and Power BI dashboards. 60% reduction in update time.",
+  "edu.title": "Education",
+  "edu.ongoing": "In progress · 2027",
+  "edu.e1.title": "MBA in Software Engineering",
+  "edu.e2.title": "B.S. in Civil Engineering",
+  "edu.e3.title": "B.S. in Science and Technology",
+  "edu.ufma": "UFMA — Federal University of Maranhão",
 
-    "exp.title": "Experience",
-    "exp.present": "Present",
-    "exp.e1.role": "Senior Data Analyst",
-    "exp.e1.b1":
-      "Led and managed internal analytics projects using agile methods, ensuring high-value deliveries and team synergy.",
-    "exp.e1.b2":
-      "Built dynamic dashboards and strategic reports for senior management, translating complex data into actionable insights.",
-    "exp.e1.b3":
-      "Diagnosed and optimized workflows using RACI Matrix, SIPOC, and process mapping, raising data maturity across business units.",
-    "exp.e1.b4":
-      "Structured SOPs, Standards, and indicator documentation, ensuring reliability and consistency of organizational metrics.",
-    "exp.e2.role": "Mid-level Data Analyst",
-    "exp.e2.b1":
-      "Developed and implemented databases, data collection flows, and integration strategies for primary and secondary sources.",
-    "exp.e2.b2":
-      "Interpreted data through statistical methods, generating progress reports and predictive/descriptive analyses for decision support.",
-    "exp.e2.b3":
-      "Expertise in extracting and maintaining data from TOTVS RM, ensuring data integrity for business processes in legacy systems.",
-    "exp.e3.role": "Software Development Intern",
-    "exp.e3.b1":
-      "Built robust RESTful APIs and business-aligned systems focused on testable, scalable, high-quality code.",
-    "exp.e3.b2":
-      "Active participation in agile teams (Scrum), collaborating in Planning, Daily, and Review ceremonies with predictable deliveries.",
-    "exp.e3.b3":
-      "EHS Governance automation via Power BI, Power Apps, Infield, Forms, and SharePoint, reducing manual work across multiple areas.",
-    "exp.e4.role": "Civil Engineer",
-    "exp.e4.b1":
-      "Developed and maintained control dashboards and automated manual processes using Power Query.",
-    "exp.e4.b2":
-      "Monitored scope, controlled document distribution, and flagged non-conformities, mitigating rework and extra costs.",
-    "exp.e4.b3":
-      "Prepared complex budgets and analytical quantity surveys to support strategic project portfolio planning.",
+  "faq.title": "Questions recruiters usually ask.",
+  "faq.lead": "Straight answers — no fluff.",
+  "faq.q1": "Why move from data to backend?",
+  "faq.a1":
+    "Because the data problems that cost me the most time were born in the systems that produced the data: fragile schemas, integrations without contracts, business rules scattered everywhere. I want to build those systems right from the source — and Java with Spring Boot is the ecosystem I chose to do it in.",
+  "faq.q2": "Do you have production Java experience?",
+  "faq.a2":
+    "My first professional software development experience was my internship at Alcoa, building RESTful APIs in a Scrum team. Since then I’ve been studying Java in a structured way — the projects above show JDBC, transactions and versioned schemas — and I’m moving on to Spring Boot. I won’t claim years of backend experience I don’t have: I’ll show what the projects prove.",
+  "faq.q3": "What does your data background bring to a backend team?",
+  "faq.a3":
+    "Modeling, real SQL and business context. I can design a schema that supports reporting without hacks, write queries that don’t bring the database down, and ask who will consume a piece of data before exposing an endpoint.",
+  "faq.q4": "What is your English level?",
+  "faq.a4":
+    "I read technical documentation and content in English every day. My spoken English is improving through continuous study — the English version of this site is part of that process.",
+  "faq.q5": "Do you work remotely?",
+  "faq.a5":
+    "Yes. I live in Goiânia, Brazil, and I’m open to remote and hybrid roles. Relocation can be discussed depending on the opportunity.",
 
-    "edu.title": "Education",
-    "edu.ongoing": "In progress",
-    "edu.done": "Completed",
-    "edu.e1.title": "MBA in Software Engineering",
-    "edu.e1.year": "Expected completion: 2027",
-    "edu.e2.title": "B.S. in Civil Engineering",
-    "edu.e3.title": "B.S. in Science and Technology",
+  "contact.eyebrow": "Contact",
+  "contact.title": "Shall we build something <em>together</em>?",
+  "contact.c1.label": "I have a role",
+  "contact.c1.title": "Send me an email with the job description.",
+  "contact.c2.label": "Let’s connect",
+  "contact.c2.title": "Chat about Java, data or careers.",
 
-    "contact.title": "Contact",
-    "contact.lead": "Let's talk?",
-    "contact.desc":
-      "I'm open to conversations about Software Engineering positions (Java-focused) and data opportunities. If you'd like to connect, just reach out.",
-
-    "footer.copy": "Feito por @brunucoelho · 2026",
-  },
+  "footer.note": "Handmade with HTML, CSS and JS — no frameworks.",
+  "footer.top": "Back to top ↑",
 };
 
-const flagImages = {
-  pt: {
-    src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAcUlEQVR4nGNgoBSsCg1lpgQz+FVt/Y8LH3d1/YcXOzv/BxsAAt3bP6DQYPF///BiuAHdaJpBNEj8+4QJePEgc0HXtvcoNEku8MeBiXLBcWdngjbhdcFxZ2eCNtHWBcecnP4ec3b+RxZ2cvpLcV4aeAAA7MBEQTcNKTsAAAAASUVORK5CYII=",
-    alt: "Português",
-  },
-  en: {
-    src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAABXUlEQVR4nMVSS0sCURj1dxbUIiNalBGRqIFaDpZYiBPkyDjM6KIEcUYhUzBaDFaD2qYwiAI39hDRCDSN6sS9kDr42Ljwwrl83HM53/keBsPUzxy/iUlgIBenCV0EtBDsKS8WRAtiV34k8yyMkhW2pAfcde8fwYDAYS4IU3Qba8d2PD7xQD1CUS7zWI86sHLiBJsLDhfYzbJYlKzwZTxovYYRisuY2Ulh1nUGQZbRfgsjeLEPo2SBO+vXC5gVN5bCNlzeHtGMQlyG8UCFK1EFo1RpTEQIV7gPYDliw0aM6QnYFQaNZ7Fruf7RRrPzg0rjG+rDJ3zpGnXyz7+/iHAmxgjMuzNgMzXEi02UKl9odX4hpO50Ao5+AfOIEoh9l1LFlliAelOkXL40pAROE7B3rm8iqZnYHmyidbCJnG6MTphGjHF13Bi5/kU69dJMsuanIDF5I9zQRZpolad+/gAioyZCxZuybgAAAABJRU5ErkJggg==",
-    alt: "English",
-  },
-};
+/* ── Motor ── */
+const I18N_ATTRS = [
+  ["data-i18n", "innerHTML"],
+  ["data-i18n-aria", "aria-label"],
+  ["data-i18n-alt", "alt"],
+];
+
+const ptCache = new Map();
+
+function cachePortuguese() {
+  I18N_ATTRS.forEach(([attr, target]) => {
+    document.querySelectorAll(`[${attr}]`).forEach((el) => {
+      const key = el.getAttribute(attr);
+      if (ptCache.has(key)) return;
+      ptCache.set(key, target === "innerHTML" ? el.innerHTML.trim() : el.getAttribute(target));
+    });
+  });
+  ptCache.set("meta.title", document.title);
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) ptCache.set("meta.description", desc.getAttribute("content"));
+}
+
+function t(key, lang) {
+  return lang === "en" ? en[key] ?? ptCache.get(key) : ptCache.get(key);
+}
 
 function applyTranslations(lang) {
-  const elements = document.querySelectorAll("[data-i18n]");
-  elements.forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    const text = translations[lang][key];
-    if (!text) return;
-    if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
-      el.placeholder = text;
-    } else {
-      el.innerHTML = text;
-    }
+  I18N_ATTRS.forEach(([attr, target]) => {
+    document.querySelectorAll(`[${attr}]`).forEach((el) => {
+      const text = t(el.getAttribute(attr), lang);
+      if (text == null) return;
+      if (target === "innerHTML") el.innerHTML = text;
+      else el.setAttribute(target, text);
+    });
   });
 
-  // Update html lang + data-lang attributes
-  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en-US";
-  document.documentElement.dataset.lang = lang;
+  document.documentElement.lang = lang === "en" ? "en-US" : "pt-BR";
+  document.title = t("meta.title", lang);
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute("content", t("meta.description", lang));
 
-  // Point the CV download to the file matching the current language
-  const cvLink = document.getElementById("cvDownload");
-  if (cvLink) {
-    cvLink.href =
-      lang === "pt"
-        ? "assets/curriculo-bruno-coelho-pt.pdf"
-        : "assets/bruno-coelho-resume-en.pdf";
-    cvLink.setAttribute(
-      "download",
-      lang === "pt"
-        ? "Curriculo-Bruno-Coelho.pdf"
-        : "Bruno-Coelho-Resume.pdf",
-    );
-  }
+  document.querySelectorAll("[data-lang-opt]").forEach((el) => {
+    el.classList.toggle("is-current", el.dataset.langOpt === lang);
+  });
 
-  // Update flag indicators
-  const langLabel = document.getElementById("langLabel");
-  const langOther = document.getElementById("langOther");
-  if (langLabel) {
-    const current = flagImages[lang];
-    langLabel.src = current.src;
-    langLabel.alt = current.alt;
-    langLabel.classList.toggle("lang-active", true);
-    langLabel.classList.toggle("lang-other", false);
-  }
-  if (langOther) {
-    const opposite = flagImages[lang === "pt" ? "en" : "pt"];
-    langOther.src = opposite.src;
-    langOther.alt = opposite.alt;
-    langOther.classList.toggle("lang-active", false);
-    langOther.classList.toggle("lang-other", true);
-  }
+  document.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
+}
+
+function detectLang() {
+  const param = new URLSearchParams(location.search).get("lang");
+  if (param === "en" || param === "pt") return param;
+  try {
+    const saved = localStorage.getItem("bc-lang");
+    if (saved === "en" || saved === "pt") return saved;
+  } catch (e) {}
+  return (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
 }
 
 window.currentLang = "pt";
 
 document.addEventListener("DOMContentLoaded", () => {
-  const saved = localStorage.getItem("bc-lang") || "pt";
-  window.currentLang = saved;
-  applyTranslations(saved);
+  cachePortuguese();
+  window.currentLang = detectLang();
+  applyTranslations(window.currentLang);
 
   const btn = document.getElementById("langToggle");
   if (!btn) return;
   btn.addEventListener("click", () => {
     window.currentLang = window.currentLang === "pt" ? "en" : "pt";
-    localStorage.setItem("bc-lang", window.currentLang);
+    try {
+      localStorage.setItem("bc-lang", window.currentLang);
+    } catch (e) {}
     applyTranslations(window.currentLang);
   });
 });

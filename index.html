@@ -1,64 +1,53 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" data-lang="pt">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bruno Coelho — brunucoelho.dev</title>
+    <title>Bruno Coelho — Backend Developer · Java &amp; Spring Boot</title>
     <meta
       name="description"
-      content="Bruno Coelho — Analista de Dados em transição para Engenharia de Software, com foco em Java e Spring Boot. 5+ anos de experiência com dados."
+      content="Bruno Coelho — Analytics Engineer em transição para backend Java. Java, Spring Boot e SQL com foco em APIs, modelagem e qualidade de dados."
     />
-    <meta name="author" content="Bruno Coelho" />
     <link rel="canonical" href="https://brunucoelho.dev/" />
-    <meta name="theme-color" content="#0d0f12" />
-
-    <!-- Favicon (iniciais BC) -->
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0f12'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%2360a5fa'%3EBC%3C/text%3E%3C/svg%3E"
-    />
+    <meta name="theme-color" content="#F5F2E9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="brunucoelho.dev" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="https://brunucoelho.dev/" />
-    <meta
-      property="og:title"
-      content="Bruno Coelho — Engenharia de Software (Java · Spring Boot)"
-    />
+    <meta property="og:title" content="Bruno Coelho — Backend Developer · Java & Spring Boot" />
     <meta
       property="og:description"
-      content="Analista de Dados em transição para Engenharia de Software, com foco em Java e Spring Boot. 5+ anos de experiência com dados."
+      content="Construo backends em Java com a cabeça de quem vive dados."
     />
-    <!-- TODO: trocar por um banner dedicado 1200x630 em assets/og-image.png -->
-    <meta
-      property="og:image"
-      content="https://brunucoelho.dev/css/src/photo1.png"
-    />
-    <meta
-      property="og:image:alt"
-      content="Bruno Coelho — brunucoelho.dev"
-    />
-
-    <!-- Twitter Card -->
+    <meta property="og:image" content="https://brunucoelho.dev/css/src/photo1.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Bruno Coelho — Engenharia de Software (Java · Spring Boot)"
-    />
-    <meta
-      name="twitter:description"
-      content="Analista de Dados em transição para Engenharia de Software, com foco em Java e Spring Boot. 5+ anos de experiência com dados."
-    />
-    <meta
-      name="twitter:image"
-      content="https://brunucoelho.dev/css/src/photo1.png"
-    />
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap"
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A1428'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23F5F2E9'%3Ebc%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Tema antes do primeiro paint: evita flash do tema errado -->
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          var t = localStorage.getItem("bc-theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700&family=Funnel+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/variables.css" />
@@ -67,882 +56,721 @@
     <script defer src="js/main.js"></script>
   </head>
   <body>
-    <!-- NAV -->
-    <nav id="nav">
-      <div class="nav-inner">
-        <a href="#" class="nav-logo">brunucoelho<span>.dev</span></a>
-        <div class="nav-center">
-          <ul class="nav-links">
-            <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
-            <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
-            <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
-            <li>
-              <a href="#experiencia" data-i18n="nav.experience">Experiência</a>
-            </li>
-            <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
-          </ul>
-        </div>
-        <div class="nav-controls">
-          <button
-            class="lang-toggle"
-            id="langToggle"
-            aria-label="Toggle language"
-          >
-            <img
-              id="langLabel"
-              class="lang-flag lang-active"
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAcUlEQVR4nGNgoBSsCg1lpgQz+FVt/Y8LH3d1/YcXOzv/BxsAAt3bP6DQYPF///BiuAHdaJpBNEj8+4QJePEgc0HXtvcoNEku8MeBiXLBcWdngjbhdcFxZ2eCNtHWBcecnP4ec3b+RxZ2cvpLcV4aeAAA7MBEQTcNKTsAAAAASUVORK5CYII="
-              alt="Português"
-            />
-            <img
-              id="langOther"
-              class="lang-flag lang-other"
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAABXUlEQVR4nMVSS0sCURj1dxbUIiNalBGRqIFaDpZYiBPkyDjM6KIEcUYhUzBaDFaD2qYwiAI39hDRCDSN6sS9kDr42Ljwwrl83HM53/keBsPUzxy/iUlgIBenCV0EtBDsKS8WRAtiV34k8yyMkhW2pAfcde8fwYDAYS4IU3Qba8d2PD7xQD1CUS7zWI86sHLiBJsLDhfYzbJYlKzwZTxovYYRisuY2Ulh1nUGQZbRfgsjeLEPo2SBO+vXC5gVN5bCNlzeHtGMQlyG8UCFK1EFo1RpTEQIV7gPYDliw0aM6QnYFQaNZ7Fruf7RRrPzg0rjG+rDJ3zpGnXyz7+/iHAmxgjMuzNgMzXEi02UKl9odX4hpO50Ao5+AfOIEoh9l1LFlliAelOkXL40pAROE7B3rm8iqZnYHmyidbCJnG6MTphGjHF13Bi5/kU69dJMsuanIDF5I9zQRZpolad+/gAioyZCxZuybgAAAABJRU5ErkJggg=="
-              alt="English"
-            />
-          </button>
-          <button
-            class="theme-toggle"
-            id="themeToggle"
-            aria-label="Toggle theme"
-          >
-            <span class="theme-icon" id="themeIcon">☀</span>
-          </button>
-          <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </div>
-      <div class="nav-mobile" id="navMobile">
-        <ul>
-          <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
-          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+    <a class="skip-link" href="#conteudo" data-i18n="a11y.skip">Pular para o conteúdo</a>
+
+    <!-- ── NAVBAR ── -->
+    <header class="site-header" id="siteHeader">
+      <nav class="nav container" aria-label="Principal" data-i18n-aria="a11y.nav">
+        <a href="#topo" class="nav-logo" aria-label="Bruno Coelho — início">
+          <span class="nav-logo-mark" aria-hidden="true">~/</span>bruno.coelho
+        </a>
+
+        <ul class="nav-links" id="navLinks">
           <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
-          <li>
-            <a href="#experiencia" data-i18n="nav.experience">Experiência</a>
-          </li>
+          <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
+          <li><a href="#stack" data-i18n="nav.stack">Stack</a></li>
+          <li><a href="#experiencia" data-i18n="nav.experience">Experiência</a></li>
           <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
         </ul>
-      </div>
-    </nav>
 
-    <!-- HERO -->
-    <section class="hero" id="hero">
-      <!-- Corner labels -->
-      <div class="hero-corner hero-corner-tl">
-        <span class="dot-pulse"></span>
-        <span data-i18n="hero.available"
-          >Disponível para novas oportunidades</span
-        >
-      </div>
-      <div class="hero-corner hero-corner-tr">
-        <span data-i18n="hero.tagline"
-          >5+ anos em dados. Agora, engenharia.</span
-        >
-      </div>
-
-      <!-- Photo centered -->
-      <div class="hero-photo-wrap">
-        <img
-          src="css/src/photo1.png"
-          alt="Bruno Coelho"
-          class="hero-photo"
-          onerror="
-            this.style.display = 'none';
-            this.nextElementSibling.style.display = 'flex';
-          "
-        />
-        <div class="hero-photo-fallback">
-          <span>BC</span>
+        <div class="nav-controls">
+          <button
+            class="icon-btn lang-toggle"
+            id="langToggle"
+            type="button"
+            aria-label="Mudar idioma para inglês"
+            data-i18n-aria="a11y.lang"
+          >
+            <span data-lang-opt="pt">PT</span><span class="lang-sep" aria-hidden="true">/</span><span data-lang-opt="en">EN</span>
+          </button>
+          <button
+            class="icon-btn theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Alternar tema claro/escuro"
+            data-i18n-aria="a11y.theme"
+          >
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
+            </svg>
+          </button>
+          <a class="btn btn-secondary btn-sm nav-cv" id="cvLink" href="cv/bruno-coelho-cv-pt.pdf" data-cv-pt="cv/bruno-coelho-cv-pt.pdf" data-cv-en="cv/bruno-coelho-cv-en.pdf" data-ready="false" target="_blank" rel="noopener" hidden>
+            <span data-i18n="nav.cv">Currículo</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" /></svg>
+          </a>
+          <button
+            class="icon-btn menu-btn"
+            id="menuBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            aria-label="Abrir menu"
+            data-i18n-aria="a11y.menu"
+          >
+            <span></span><span></span>
+          </button>
         </div>
-      </div>
+      </nav>
 
-      <!-- Scrolling marquee text -->
-      <div class="hero-marquee-wrap">
-        <div class="hero-marquee" id="heroMarquee">
-          <div class="hero-marquee-track" id="marqueeTrack">
-            <span>Java Developer</span>
-            <span class="marquee-dot">&</span>
-            <span>Analytics Engineer</span>
-            <span class="marquee-dot">&</span>
-            <span>Java Developer</span>
-            <span class="marquee-dot">&</span>
-            <span>Analytics Engineer</span>
-            <span class="marquee-dot">&</span>
-            <span>Java Developer</span>
-            <span class="marquee-dot">&</span>
-            <span>Analytics Engineer</span>
-            <span class="marquee-dot">&</span>
-            <span>Java Developer</span>
-            <span class="marquee-dot">&</span>
-            <span>Analytics Engineer</span>
-            <span class="marquee-dot">&</span>
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <ul>
+          <li><a href="#projetos"><span class="mm-num">01</span><span data-i18n="nav.projects">Projetos</span></a></li>
+          <li><a href="#sobre"><span class="mm-num">02</span><span data-i18n="nav.about">Sobre</span></a></li>
+          <li><a href="#stack"><span class="mm-num">03</span><span data-i18n="nav.stack">Stack</span></a></li>
+          <li><a href="#experiencia"><span class="mm-num">04</span><span data-i18n="nav.experience">Experiência</span></a></li>
+          <li><a href="#contato"><span class="mm-num">05</span><span data-i18n="nav.contact">Contato</span></a></li>
+        </ul>
+        <p class="mobile-menu-foot label">brunucoelho.dev</p>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- ── 1. HERO ── -->
+      <section class="hero" id="topo" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.status">Aberto a oportunidades</span>
+            </p>
+            <p class="label hero-eyebrow" data-i18n="hero.eyebrow">Backend Developer · Java</p>
+            <h1 class="display" id="hero-title" data-i18n="hero.title">
+              Construo backends em <em>Java</em> com a cabeça de quem vive dados.
+            </h1>
+            <p class="hero-sub" data-i18n="hero.sub">
+              Analytics Engineer migrando para backend. Java, Spring Boot e SQL de
+              nível produção — foco em APIs, modelagem e qualidade de dados.
+            </p>
+            <div class="hero-actions">
+              <a href="#projetos" class="btn btn-primary">
+                <span data-i18n="hero.cta.projects">Ver projetos</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#contato" class="btn btn-secondary" data-i18n="hero.cta.contact">Falar comigo</a>
+            </div>
+            <ul class="hero-meta" role="list">
+              <li><span class="label-inline" data-i18n="hero.meta.baseLabel">Base</span> Goiânia, BR · <span data-i18n="hero.meta.remote">Remoto</span></li>
+              <li><span class="label-inline" data-i18n="hero.meta.nowLabel">Hoje</span> <span data-i18n="hero.meta.now">Analytics Engineer @ Equatorial Energia</span></li>
+            </ul>
           </div>
+
+          <figure class="hero-figure">
+            <div class="photo-frame">
+              <img
+                src="css/src/photo1.png"
+                alt="Retrato de Bruno Coelho, de camiseta escura, olhando para o lado"
+                data-i18n-alt="hero.photoAlt"
+                width="1440"
+                height="1440"
+                fetchpriority="high"
+              />
+              <span class="photo-corner label" aria-hidden="true">BC—26</span>
+            </div>
+            <figcaption class="fig-caption">
+              <span class="label">Fig. 01</span>
+              <span data-i18n="hero.caption">Bruno Coelho — dados de formação, backend por escolha.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ── 2. FAIXA DE STACK ── -->
+      <div class="marquee" aria-label="Tecnologias" data-i18n-aria="a11y.marquee">
+        <div class="marquee-track">
+          <ul class="marquee-list" role="list">
+            <li>Java</li><li>Spring Boot</li><li>JDBC</li><li>MySQL</li><li>PostgreSQL</li><li>Docker</li><li>Liquibase</li><li>SQL</li><li>Python</li><li>dbt</li><li>Airflow</li><li>Snowflake</li><li>BigQuery</li>
+          </ul>
+          <ul class="marquee-list" role="list" aria-hidden="true">
+            <li>Java</li><li>Spring Boot</li><li>JDBC</li><li>MySQL</li><li>PostgreSQL</li><li>Docker</li><li>Liquibase</li><li>SQL</li><li>Python</li><li>dbt</li><li>Airflow</li><li>Snowflake</li><li>BigQuery</li>
+          </ul>
         </div>
       </div>
 
-      <!-- Call to action -->
-      <div class="hero-cta">
-        <a href="#projetos" class="btn-primary" data-i18n="hero.cta.projects"
-          >Ver Projetos</a
-        >
-        <a href="#contato" class="btn-ghost" data-i18n="hero.cta.contact"
-          >Falar comigo</a
-        >
-        <a
-          id="cvDownload"
-          class="btn-icon btn-cv"
-          href="assets/curriculo-bruno-coelho-pt.pdf"
-          download
-        >
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span data-i18n="hero.cta.cv">Baixar CV</span>
-        </a>
-      </div>
+      <!-- ── 3. PROJETOS ── -->
+      <section class="section" id="projetos" aria-labelledby="projetos-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="label eyebrow"><span>01</span> — <span data-i18n="projects.eyebrow">Projetos</span></p>
+            <h2 class="h2" id="projetos-title" data-i18n="projects.title">Prova antes de promessa.</h2>
+            <p class="section-lead" data-i18n="projects.lead">
+              Projetos em Java focados no que sustenta um backend: acesso a dados, transações e
+              schema versionado. Cada um leva ao código no GitHub.
+            </p>
+          </header>
 
-      <!-- Dock bar -->
-      <div class="hero-dock">
-        <a
-          class="dock-item"
-          href="https://instagram.com/brunucoelho"
-          target="_blank"
-          rel="noopener"
-          aria-label="Instagram"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-          </svg>
-          <span class="dock-tooltip">Instagram</span>
-        </a>
-        <a
-          class="dock-item"
-          href="https://linkedin.com/in/brunucoelho"
-          target="_blank"
-          rel="noopener"
-          aria-label="LinkedIn"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"
-            />
-            <circle cx="4" cy="4" r="2" />
-          </svg>
-          <span class="dock-tooltip">LinkedIn</span>
-        </a>
-        <a
-          class="dock-item dock-item-avatar"
-          href="#sobre"
-          aria-label="Sobre Bruno"
-        >
-          <img
-            src="css/src/photo1.png"
-            alt="Bruno Coelho"
-            onerror="
-              this.style.display = 'none';
-              this.nextElementSibling.style.display = 'flex';
-            "
-          />
-          <div class="dock-avatar-fallback">BC</div>
-          <span class="dock-tooltip">Sobre</span>
-        </a>
-        <a
-          class="dock-item"
-          href="mailto:bruno-coelho@hotmail.com"
-          aria-label="E-mail"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-            />
-            <polyline points="22,6 12,13 2,6" />
-          </svg>
-          <span class="dock-tooltip">E-mail</span>
-        </a>
-        <a
-          class="dock-item"
-          href="https://github.com/brunucoelho"
-          target="_blank"
-          rel="noopener"
-          aria-label="GitHub"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"
-            />
-          </svg>
-          <span class="dock-tooltip">GitHub</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- SOBRE -->
-    <section id="sobre" class="section-sobre">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-num">02</span>
-          <h2 data-i18n="about.title">Sobre mim</h2>
-        </div>
-        <div class="sobre-grid">
-          <div class="sobre-text">
-            <p class="lead" data-i18n="about.lead">
-              Técnico por natureza, engenheiro por escolha.
-            </p>
-            <p data-i18n="about.p1">
-              Comecei minha carreira mergulhado em dados — construindo
-              pipelines, modelando bancos, transformando números em decisões de
-              negócio. Ao longo de mais de 5 anos, aprendi que entender
-              profundamente os dados exige também entender os sistemas que os
-              produzem e consomem.
-            </p>
-            <p data-i18n="about.p2">
-              Essa percepção me levou a uma transição intencional para a
-              Engenharia de Software. Não estou começando do zero — estou
-              evoluindo. Trago comigo maturidade técnica, capacidade analítica e
-              a rara habilidade de enxergar o problema antes de escrever a
-              solução.
-            </p>
-            <p data-i18n="about.p3">
-              Hoje, com foco em Java e Spring Boot, construo APIs, sistemas e
-              serviços com a mesma disciplina que sempre apliquei à análise de
-              dados: clareza, performance e impacto real.
-            </p>
-          </div>
-          <div class="sobre-stats">
-            <div class="stat">
-              <div class="stat-num">5+</div>
-              <div class="stat-desc" data-i18n="about.stat1">anos em dados</div>
-            </div>
-            <div class="stat">
-              <div class="stat-num">4</div>
-              <div class="stat-desc" data-i18n="about.stat2">empresas</div>
-            </div>
-            <div class="stat">
-              <div class="stat-num">2</div>
-              <div class="stat-desc" data-i18n="about.stat3">graduações</div>
-            </div>
-            <div class="stat">
-              <div class="stat-num">∞</div>
-              <div class="stat-desc" data-i18n="about.stat4">queries SQL</div>
-            </div>
-            <div class="transition-card">
-              <div class="tc-from">
-                <span class="tc-label" data-i18n="about.from">Dados</span>
-                <div class="tc-pills">
-                  <span class="pill pill-data">Python</span>
-                  <span class="pill pill-data">SQL</span>
-                  <span class="pill pill-data">BI</span>
+          <div class="projects">
+            <!-- Projeto 01 -->
+            <article class="project reveal">
+              <div class="project-visual" aria-hidden="true">
+                <div class="viz-head">
+                  <span class="label">board-challenger-java</span>
+                  <span class="label viz-fig">Fig. 02</span>
+                </div>
+                <div class="er">
+                  <div class="er-node"><span class="er-name">Board</span></div>
+                  <div class="er-edge"><span>1 : N</span></div>
+                  <div class="er-node"><span class="er-name" data-i18n="projects.p1.viz.column">Coluna</span></div>
+                  <div class="er-edge"><span>1 : N</span></div>
+                  <div class="er-node er-node-accent"><span class="er-name">Card</span></div>
+                  <div class="er-edge"><span>1 : N</span></div>
+                  <div class="er-node"><span class="er-name" data-i18n="projects.p1.viz.block">Bloqueio</span></div>
+                </div>
+                <div class="viz-foot">
+                  <span class="viz-pill">BEGIN</span><span class="viz-arrow">→</span><span class="viz-pill">UPDATE card</span><span class="viz-arrow">→</span><span class="viz-pill viz-pill-accent">COMMIT</span>
+                  <span class="viz-or">/</span><span class="viz-pill">ROLLBACK</span>
                 </div>
               </div>
-              <div class="tc-arrow">→</div>
-              <div class="tc-to">
-                <span class="tc-label" data-i18n="about.to">Engenharia</span>
-                <div class="tc-pills">
-                  <span class="pill pill-eng">Java</span>
-                  <span class="pill pill-eng">Spring</span>
-                  <span class="pill pill-eng">API</span>
+
+              <div class="project-body">
+                <p class="label project-kicker"><span>01 / 04</span> · <span data-i18n="projects.type.java">Java · Backend</span></p>
+                <h3 class="h3" data-i18n="projects.p1.title">Board de Tarefas (Kanban) com JDBC</h3>
+                <p class="project-problem" data-i18n="projects.p1.problem">
+                  Como mover, bloquear e cancelar cards entre colunas sem nunca deixar o banco em
+                  estado inconsistente?
+                </p>
+                <ul class="project-points">
+                  <li data-i18n="projects.p1.d1">Quatro entidades relacionadas — Board, Coluna, Card e Bloqueio — persistidas com <code>PreparedStatement</code>, sem ORM.</li>
+                  <li data-i18n="projects.p1.d2">Controle transacional manual (<code>commit</code>/<code>rollback</code>) em cada regra de negócio.</li>
+                  <li data-i18n="projects.p1.d3">Schema versionado com Liquibase e MySQL rodando em Docker.</li>
+                </ul>
+                <ul class="tags" role="list">
+                  <li class="tag">Java 17</li><li class="tag">JDBC</li><li class="tag">MySQL</li><li class="tag">Docker</li><li class="tag">Gradle</li><li class="tag">Liquibase</li><li class="tag">Lombok</li>
+                </ul>
+                <div class="project-links">
+                  <a class="text-link" href="https://github.com/brunucoelho/board-challenger-java" target="_blank" rel="noopener">
+                    <span data-i18n="projects.code">Ver código</span> ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Projeto 02 -->
+            <article class="project project-flip reveal">
+              <div class="project-visual" aria-hidden="true">
+                <div class="viz-head">
+                  <span class="label">jdbc-curso-dev-dojo</span>
+                  <span class="label viz-fig">Fig. 03</span>
+                </div>
+                <pre class="viz-code"><code><span class="c-k">Producer</span>  1 ──&lt; N  <span class="c-k">Anime</span>
+<span class="c-dim">────────────────────────────</span>
+<span class="c-ok">✓</span> Connection · MySQL (Docker)
+<span class="c-ok">✓</span> PreparedStatement
+<span class="c-ok">✓</span> RowSet
+<span class="c-ok">✓</span> CallableStatement
+<span class="c-ok">✓</span> <span data-i18n="projects.p2.viz.tx">Transações</span>
+<span class="c-ok">✓</span> DatabaseMetaData</code></pre>
+              </div>
+
+              <div class="project-body">
+                <p class="label project-kicker"><span>02 / 04</span> · <span data-i18n="projects.type.java">Java · Backend</span></p>
+                <h3 class="h3" data-i18n="projects.p2.title">CRUD com JDBC puro</h3>
+                <p class="project-problem" data-i18n="projects.p2.problem">
+                  Entender o que um ORM faz por baixo antes de confiar nele.
+                </p>
+                <ul class="project-points">
+                  <li data-i18n="projects.p2.d1">CRUD completo de duas entidades relacionadas (Producer e Anime) com <code>PreparedStatement</code>.</li>
+                  <li data-i18n="projects.p2.d2">Exploração de <code>RowSet</code>, <code>CallableStatement</code>, transações e metadados do banco.</li>
+                  <li data-i18n="projects.p2.d3">MySQL em Docker, build com Maven e logs com Log4j2.</li>
+                </ul>
+                <ul class="tags" role="list">
+                  <li class="tag">Java 17</li><li class="tag">JDBC</li><li class="tag">MySQL</li><li class="tag">Docker</li><li class="tag">Maven</li><li class="tag">Lombok</li><li class="tag">Log4j2</li>
+                </ul>
+                <div class="project-links">
+                  <a class="text-link" href="https://github.com/brunucoelho/jdbc-curso-dev-dojo" target="_blank" rel="noopener">
+                    <span data-i18n="projects.code">Ver código</span> ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Projeto 03 -->
+            <article class="project reveal">
+              <div class="project-visual" aria-hidden="true">
+                <div class="viz-head">
+                  <span class="label">data-analytics-api</span>
+                  <span class="label viz-fig">Fig. 04</span>
+                </div>
+                <ol class="flow">
+                  <li class="flow-step"><span class="flow-k">in</span><span data-i18n="projects.p3.viz.s1">Dados de vendas</span></li>
+                  <li class="flow-step"><span class="flow-k">py</span><span data-i18n="projects.p3.viz.s2">Pipeline Python</span></li>
+                  <li class="flow-step"><span class="flow-k">db</span><span data-i18n="projects.p3.viz.s3">Tabelas analíticas</span></li>
+                  <li class="flow-step flow-step-accent"><span class="flow-k">api</span><span data-i18n="projects.p3.viz.s4">API Java · REST</span></li>
+                </ol>
+              </div>
+
+              <div class="project-body">
+                <p class="label project-kicker"><span>03 / 04</span> · <span data-i18n="projects.type.bridge">Dados + Engenharia</span></p>
+                <h3 class="h3" data-i18n="projects.p3.title">Data Analytics API</h3>
+                <p class="project-problem" data-i18n="projects.p3.problem">
+                  Levar o resultado de um pipeline de dados até quem precisa consumi-lo — via API,
+                  não via planilha.
+                </p>
+                <ul class="project-points">
+                  <li data-i18n="projects.p3.d1">Pipeline em Python processando dados de vendas.</li>
+                  <li data-i18n="projects.p3.d2">API em Java expondo os resultados analíticos para consumo por outros sistemas.</li>
+                  <li data-i18n="projects.p3.d3">Une os dois mundos em uma solução ponta a ponta.</li>
+                </ul>
+                <ul class="tags" role="list">
+                  <li class="tag">Java 17</li><li class="tag">Python</li><li class="tag">JDBC</li><li class="tag">MySQL</li><li class="tag">Docker</li>
+                </ul>
+                <div class="project-links">
+                  <a class="text-link" href="https://github.com/brunucoelho" target="_blank" rel="noopener">
+                    <span data-i18n="projects.profile">Ver no GitHub</span> ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Projeto 04 -->
+            <article class="project project-flip reveal">
+              <div class="project-visual" aria-hidden="true">
+                <div class="viz-head">
+                  <span class="label">airflow-pipeline</span>
+                  <span class="label viz-fig">Fig. 05</span>
+                </div>
+                <div class="dag">
+                  <span class="dag-node">extract</span><span class="dag-edge"></span>
+                  <span class="dag-node">dbt run</span><span class="dag-edge"></span>
+                  <span class="dag-node">dbt test</span><span class="dag-edge"></span>
+                  <span class="dag-node dag-node-accent">publish</span>
+                </div>
+                <div class="viz-stats">
+                  <div><span class="viz-stat-num">2M+</span><span class="label" data-i18n="projects.p4.viz.rows">registros/dia</span></div>
+                  <div><span class="viz-stat-num">−60%</span><span class="label" data-i18n="projects.p4.viz.time">tempo de atualização</span></div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <p class="label project-kicker"><span>04 / 04</span> · <span data-i18n="projects.type.data">Dados · Analytics</span></p>
+                <h3 class="h3" data-i18n="projects.p4.title">Pipeline de dados com Airflow</h3>
+                <p class="project-problem" data-i18n="projects.p4.problem">
+                  Atualizações manuais e lentas de dados que alimentavam decisões diárias.
+                </p>
+                <ul class="project-points">
+                  <li data-i18n="projects.p4.d1">Pipeline automatizado processando mais de 2 milhões de registros por dia.</li>
+                  <li data-i18n="projects.p4.d2">Orquestração com Airflow e transformações em dbt sobre BigQuery.</li>
+                  <li data-i18n="projects.p4.d3">Redução de 60% no tempo de atualização dos dashboards no Power BI.</li>
+                </ul>
+                <ul class="tags" role="list">
+                  <li class="tag">Python</li><li class="tag">Airflow</li><li class="tag">dbt</li><li class="tag">BigQuery</li><li class="tag">Power BI</li>
+                </ul>
+                <div class="project-links">
+                  <a class="text-link" href="https://github.com/brunucoelho" target="_blank" rel="noopener">
+                    <span data-i18n="projects.profile">Ver no GitHub</span> ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 4. COMO EU CONSTRUO ── -->
+      <section class="section section-alt" id="metodo" aria-labelledby="metodo-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="label eyebrow"><span>02</span> — <span data-i18n="method.eyebrow">Como eu construo</span></p>
+            <h2 class="h2" id="metodo-title" data-i18n="method.title">Engenharia com disciplina de dados.</h2>
+          </header>
+          <ol class="cards-3" role="list">
+            <li class="num-card reveal">
+              <span class="num-card-n">01</span>
+              <h3 class="h4" data-i18n="method.c1.title">Entender a camada antes da abstração</h3>
+              <p data-i18n="method.c1.text">
+                Antes do JPA, estudei JDBC puro: conexões, transações e <code>PreparedStatement</code>.
+                Sei o que o ORM gera por baixo — e quando ele atrapalha.
+              </p>
+            </li>
+            <li class="num-card reveal">
+              <span class="num-card-n">02</span>
+              <h3 class="h4" data-i18n="method.c2.title">Modelagem antes do código</h3>
+              <p data-i18n="method.c2.text">
+                Anos modelando dados me ensinaram a começar pelo schema: entidades, relacionamentos
+                e integridade. O código vem depois — e o schema é versionado.
+              </p>
+            </li>
+            <li class="num-card reveal">
+              <span class="num-card-n">03</span>
+              <h3 class="h4" data-i18n="method.c3.title">Documentação e rastreabilidade</h3>
+              <p data-i18n="method.c3.text">
+                Estruturei POPs, normas e documentação de indicadores. No código, isso vira README
+                claro, decisões registradas e logs que ajudam de verdade.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ── 5. SOBRE ── -->
+      <section class="section" id="sobre" aria-labelledby="sobre-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="label eyebrow"><span>03</span> — <span data-i18n="about.eyebrow">Sobre</span></p>
+            <h2 class="h2" id="sobre-title" data-i18n="about.title">Não estou começando do zero. Estou mudando de camada.</h2>
+          </header>
+
+          <div class="about-grid">
+            <div class="about-text reveal">
+              <p class="body-lg" data-i18n="about.p1">
+                Comecei na engenharia civil, onde automatizar planilhas e dashboards virou meu
+                atalho favorito. Daí para os dados foi um passo: modelei bancos, construí pipelines
+                e transformei números em decisões para a alta gestão de uma distribuidora de energia.
+              </p>
+              <p data-i18n="about.p2">
+                No caminho, percebi que os problemas de dados que mais custavam tempo nasciam nos
+                sistemas que os produziam. Por isso a transição intencional para o backend: com
+                Java e Spring Boot, quero construir esses sistemas do jeito certo desde a origem —
+                com a mesma disciplina de clareza, integridade e impacto que sempre apliquei aos dados.
+              </p>
+
+              <dl class="facts">
+                <div class="fact">
+                  <dt class="label" data-i18n="about.facts.eduLabel">Formação</dt>
+                  <dd data-i18n="about.facts.edu">Ciência &amp; Tecnologia e Engenharia Civil (UFMA) · MBA em Engenharia de Software (USP/Esalq, em andamento)</dd>
+                </div>
+                <div class="fact">
+                  <dt class="label" data-i18n="about.facts.baseLabel">Base</dt>
+                  <dd data-i18n="about.facts.base">Goiânia, GO — aberto a remoto</dd>
+                </div>
+                <div class="fact">
+                  <dt class="label" data-i18n="about.facts.focusLabel">Foco atual</dt>
+                  <dd data-i18n="about.facts.focus">Java, Spring Boot, APIs REST e modelagem relacional</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="about-side reveal">
+              <figure class="code-block">
+                <figcaption class="code-file"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="label">Profile.java</span></figcaption>
+<pre><code><span class="c-k">public record</span> <span class="c-t">Profile</span>(
+    <span class="c-t">String</span> name,
+    <span class="c-t">String</span> base,
+    <span class="c-t">List</span>&lt;<span class="c-t">String</span>&gt; focus) {}
+
+<span class="c-k">var</span> bruno = <span class="c-k">new</span> <span class="c-t">Profile</span>(
+    <span class="c-s">"Bruno Coelho"</span>,
+    <span class="c-s">"Goiânia, BR · Remote"</span>,
+    <span class="c-t">List</span>.of(<span class="c-s">"Java"</span>, <span class="c-s">"Spring Boot"</span>, <span class="c-s">"SQL"</span>)
+);</code></pre>
+              </figure>
+
+              <ul class="stats" role="list">
+                <li class="stat">
+                  <span class="label">01 / 03</span>
+                  <span class="stat-num">2020</span>
+                  <span class="stat-cap" data-i18n="about.stat1">primeiros dashboards e automações, ainda na engenharia civil</span>
+                </li>
+                <li class="stat">
+                  <span class="label">02 / 03</span>
+                  <span class="stat-num">4</span>
+                  <span class="stat-cap" data-i18n="about.stat2">empresas — de construção civil e mineração a energia</span>
+                </li>
+                <li class="stat">
+                  <span class="label">03 / 03</span>
+                  <span class="stat-num">3</span>
+                  <span class="stat-cap" data-i18n="about.stat3">formações: duas graduações e um MBA em Engenharia de Software</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 6. STACK ── -->
+      <section class="section section-alt" id="stack" aria-labelledby="stack-title">
+        <div class="container">
+          <header class="section-head section-head-split">
+            <div>
+              <p class="label eyebrow"><span>04</span> — <span data-i18n="stack.eyebrow">Stack</span></p>
+              <h2 class="h2" id="stack-title" data-i18n="stack.title">O que eu uso — e o que estou estudando.</h2>
+            </div>
+            <ul class="legend" role="list">
+              <li><span class="tag tag-demo">Java</span> <span data-i18n="stack.legend.used">usado em projetos / trabalho</span></li>
+              <li><span class="tag tag-study tag-demo">Spring</span> <span data-i18n="stack.legend.study">em estudo</span></li>
+            </ul>
+          </header>
+
+          <div class="stack-grid">
+            <div class="stack-group reveal">
+              <p class="label stack-n">A</p>
+              <h3 class="h4">Backend</h3>
+              <p class="stack-desc" data-i18n="stack.backend.desc">O ecossistema Java, do acesso a dados à API.</p>
+              <ul class="tags" role="list">
+                <li class="tag">Java 17</li>
+                <li class="tag" data-i18n="stack.tag.oop">OOP · Streams</li>
+                <li class="tag">JDBC</li>
+                <li class="tag" data-i18n="stack.tag.rest">APIs REST</li>
+                <li class="tag">Maven</li>
+                <li class="tag">Gradle</li>
+                <li class="tag">Lombok</li>
+                <li class="tag tag-study">Spring Boot</li>
+                <li class="tag tag-study">Spring Data JPA</li>
+                <li class="tag tag-study">Spring Security + JWT</li>
+                <li class="tag tag-study">JUnit 5 + Mockito</li>
+              </ul>
+            </div>
+
+            <div class="stack-group reveal">
+              <p class="label stack-n">B</p>
+              <h3 class="h4" data-i18n="stack.data.title">Dados</h3>
+              <p class="stack-desc" data-i18n="stack.data.desc">Onde tenho mais estrada: modelagem, SQL e pipelines.</p>
+              <ul class="tags" role="list">
+                <li class="tag" data-i18n="stack.tag.sql">SQL avançado</li>
+                <li class="tag" data-i18n="stack.tag.modeling">Modelagem de dados</li>
+                <li class="tag">Python</li>
+                <li class="tag">Pandas · NumPy</li>
+                <li class="tag">dbt</li>
+                <li class="tag">Airflow</li>
+                <li class="tag">Apache Spark</li>
+                <li class="tag">Snowflake</li>
+                <li class="tag">BigQuery</li>
+                <li class="tag">ETL / ELT</li>
+                <li class="tag">Power BI</li>
+              </ul>
+            </div>
+
+            <div class="stack-group reveal">
+              <p class="label stack-n">C</p>
+              <h3 class="h4" data-i18n="stack.infra.title">Infra &amp; ferramentas</h3>
+              <p class="stack-desc" data-i18n="stack.infra.desc">O que coloca o código para rodar e o time para andar.</p>
+              <ul class="tags" role="list">
+                <li class="tag">Docker</li>
+                <li class="tag">MySQL</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">Liquibase</li>
+                <li class="tag">Git · GitHub</li>
+                <li class="tag">Log4j2</li>
+                <li class="tag">Scrum</li>
+                <li class="tag">TOTVS RM</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 7. EXPERIÊNCIA ── -->
+      <section class="section" id="experiencia" aria-labelledby="exp-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="label eyebrow"><span>05</span> — <span data-i18n="exp.eyebrow">Experiência</span></p>
+            <h2 class="h2" id="exp-title" data-i18n="exp.title">Do canteiro de obras ao backend.</h2>
+          </header>
+
+          <div class="exp-layout">
+            <ol class="timeline" role="list">
+              <li class="tl-item tl-current reveal">
+                <p class="label tl-period">Jun 2024 — <span data-i18n="exp.present">Presente</span></p>
+                <h3 class="h4 tl-role" data-i18n="exp.e1.role">Analytics Engineer</h3>
+                <p class="tl-company">Equatorial Energia · Goiânia, GO</p>
+                <ul class="tl-points">
+                  <li data-i18n="exp.e1.b1">Liderei projetos analíticos internos com Scrum, coordenando entregas entre times de negócio e dados.</li>
+                  <li data-i18n="exp.e1.b2">Construí dashboards e relatórios estratégicos para a alta gestão, transformando dados complexos em indicadores acionáveis.</li>
+                  <li data-i18n="exp.e1.b3">Mapeei e redesenhei fluxos de trabalho (RACI, SIPOC), elevando a maturidade de dados das áreas.</li>
+                  <li data-i18n="exp.e1.b4">Estruturei POPs, normas e a documentação de indicadores, garantindo métricas consistentes e rastreáveis.</li>
+                </ul>
+                <ul class="tags tags-sm" role="list">
+                  <li class="tag">Python</li><li class="tag">SQL</li><li class="tag">Snowflake</li><li class="tag">BigQuery</li><li class="tag">dbt</li><li class="tag">Airflow</li><li class="tag">Power BI</li><li class="tag">Scrum</li>
+                </ul>
+              </li>
+
+              <li class="tl-item reveal">
+                <p class="label tl-period">Mar 2024 — Jun 2024</p>
+                <h3 class="h4 tl-role" data-i18n="exp.e2.role">Analista de Dados Pleno</h3>
+                <p class="tl-company">IADVH · São Luís, MA</p>
+                <ul class="tl-points">
+                  <li data-i18n="exp.e2.b1">Modelei e implementei bancos de dados, fluxos de coleta e a integração de fontes primárias e secundárias.</li>
+                  <li data-i18n="exp.e2.b2">Apliquei métodos estatísticos para gerar relatórios de progresso e análises preditivas de apoio à decisão.</li>
+                  <li data-i18n="exp.e2.b3">Extraí e mantive dados do TOTVS RM, garantindo a integridade dos dados de negócio em sistema legado.</li>
+                </ul>
+                <ul class="tags tags-sm" role="list">
+                  <li class="tag">SQL</li><li class="tag">Python</li><li class="tag">TOTVS RM</li><li class="tag">Power BI</li><li class="tag" data-i18n="stack.tag.modeling">Modelagem de dados</li>
+                </ul>
+              </li>
+
+              <li class="tl-item reveal">
+                <p class="label tl-period">Mar 2023 — Mar 2024</p>
+                <h3 class="h4 tl-role" data-i18n="exp.e3.role">Estagiário de Desenvolvimento de Software</h3>
+                <p class="tl-company">Alcoa · São Luís, MA</p>
+                <ul class="tl-points">
+                  <li data-i18n="exp.e3.b1">Desenvolvi APIs RESTful e sistemas alinhados aos objetivos de negócio, com foco em código testável e escalável.</li>
+                  <li data-i18n="exp.e3.b2">Atuei em time Scrum (Planning, Daily, Review) com entregas previsíveis e alinhamento com stakeholders.</li>
+                  <li data-i18n="exp.e3.b3">Automatizei a governança de EHS com Power BI, Power Apps, Infield, Forms e SharePoint, reduzindo trabalho manual em diversas áreas.</li>
+                </ul>
+                <ul class="tags tags-sm" role="list">
+                  <li class="tag">Java</li><li class="tag">Python</li><li class="tag">SQL</li><li class="tag">Power BI</li><li class="tag">Scrum</li>
+                </ul>
+              </li>
+
+              <li class="tl-item reveal">
+                <p class="label tl-period">Set 2020 — Mar 2023</p>
+                <h3 class="h4 tl-role" data-i18n="exp.e4.role">Engenheiro Civil</h3>
+                <p class="tl-company">Amorim Coutinho · São Luís, MA</p>
+                <ul class="tl-points">
+                  <li data-i18n="exp.e4.b1">Automatizei processos manuais e mantive dashboards de controle com Power Query e Power BI.</li>
+                  <li data-i18n="exp.e4.b2">Monitorei escopo e controle documental, apontando não conformidades para evitar retrabalho e custos extras.</li>
+                  <li data-i18n="exp.e4.b3">Elaborei orçamentos e levantamentos de quantitativos para o planejamento do portfólio de obras.</li>
+                </ul>
+                <ul class="tags tags-sm" role="list">
+                  <li class="tag">Power BI</li><li class="tag">Excel</li><li class="tag">SQL</li><li class="tag">Python</li><li class="tag">AutoCAD</li>
+                </ul>
+              </li>
+            </ol>
+
+            <aside class="edu reveal" aria-labelledby="edu-title">
+              <p class="label" id="edu-title" data-i18n="edu.title">Formação</p>
+              <ul class="edu-list" role="list">
+                <li class="edu-item">
+                  <span class="edu-status edu-status-ongoing label" data-i18n="edu.ongoing">Em andamento · 2027</span>
+                  <h3 class="edu-name" data-i18n="edu.e1.title">MBA em Engenharia de Software</h3>
+                  <p class="edu-school">USP / Esalq</p>
+                </li>
+                <li class="edu-item">
+                  <span class="edu-status label">2022</span>
+                  <h3 class="edu-name" data-i18n="edu.e2.title">Engenharia Civil</h3>
+                  <p class="edu-school" data-i18n="edu.ufma">UFMA — Universidade Federal do Maranhão</p>
+                </li>
+                <li class="edu-item">
+                  <span class="edu-status label">2018</span>
+                  <h3 class="edu-name" data-i18n="edu.e3.title">Ciência e Tecnologia</h3>
+                  <p class="edu-school" data-i18n="edu.ufma">UFMA — Universidade Federal do Maranhão</p>
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 8. FAQ ── -->
+      <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+        <div class="container faq-layout">
+          <header class="section-head">
+            <p class="label eyebrow"><span>06</span> — FAQ</p>
+            <h2 class="h2" id="faq-title" data-i18n="faq.title">Perguntas que recrutadores costumam fazer.</h2>
+            <p class="section-lead" data-i18n="faq.lead">Respostas diretas — sem enrolação.</p>
+          </header>
+
+          <div class="accordion">
+            <div class="acc-item">
+              <h3 class="acc-h">
+                <button class="acc-btn" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">
+                  <span class="acc-n label">01</span>
+                  <span class="acc-q" data-i18n="faq.q1">Por que migrar de dados para backend?</span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id="faq-1" role="region" aria-labelledby="faq-1-btn">
+                <div class="acc-inner">
+                  <p data-i18n="faq.a1">Porque os problemas de dados que mais me custavam tempo nasciam nos sistemas que os produziam: schemas frágeis, integrações sem contrato, regras de negócio espalhadas. Quero construir esses sistemas do jeito certo desde a origem — e Java com Spring Boot é o ecossistema onde escolhi fazer isso.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <h3 class="acc-h">
+                <button class="acc-btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">
+                  <span class="acc-n label">02</span>
+                  <span class="acc-q" data-i18n="faq.q2">Você tem experiência com Java em produção?</span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id="faq-2" role="region" aria-labelledby="faq-2-btn">
+                <div class="acc-inner">
+                  <p data-i18n="faq.a2">Meu primeiro contato profissional com desenvolvimento foi no estágio na Alcoa, criando APIs RESTful em um time Scrum. Desde então estudo Java de forma estruturada — os projetos acima mostram JDBC, transações e schema versionado — e sigo evoluindo para Spring Boot. Não vou vender anos de backend que não tenho: mostro o que os projetos provam.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <h3 class="acc-h">
+                <button class="acc-btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">
+                  <span class="acc-n label">03</span>
+                  <span class="acc-q" data-i18n="faq.q3">O que sua experiência com dados agrega a um time de backend?</span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id="faq-3" role="region" aria-labelledby="faq-3-btn">
+                <div class="acc-inner">
+                  <p data-i18n="faq.a3">Modelagem, SQL de verdade e visão de negócio. Sei desenhar um schema que aguenta relatórios sem gambiarra, escrever queries que não derrubam o banco e perguntar quem vai consumir aquele dado antes de expor um endpoint.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <h3 class="acc-h">
+                <button class="acc-btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">
+                  <span class="acc-n label">04</span>
+                  <span class="acc-q" data-i18n="faq.q4">Qual seu nível de inglês?</span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id="faq-4" role="region" aria-labelledby="faq-4-btn">
+                <div class="acc-inner">
+                  <p data-i18n="faq.a4">Leio documentação e conteúdo técnico em inglês no dia a dia. A conversação está em evolução, com estudo contínuo — a versão em inglês deste site faz parte desse processo.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <h3 class="acc-h">
+                <button class="acc-btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">
+                  <span class="acc-n label">05</span>
+                  <span class="acc-q" data-i18n="faq.q5">Você trabalha remoto?</span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id="faq-5" role="region" aria-labelledby="faq-5-btn">
+                <div class="acc-inner">
+                  <p data-i18n="faq.a5">Sim. Moro em Goiânia (GO) e estou aberto a vagas remotas e híbridas. Realocação pode ser conversada conforme a oportunidade.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="section-skills">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-num">03</span>
-          <h2 data-i18n="skills.title">Skills</h2>
-        </div>
-        <div class="skills-layout">
-          <div class="skill-col skill-col-eng">
-            <div class="skill-col-header">
-              <span class="skill-col-tag" data-i18n="skills.eng.tag"
-                >Foco principal</span
-              >
-              <h3 data-i18n="skills.eng.title">Engenharia de Software</h3>
-            </div>
-            <div class="skill-list">
-              <div class="skill-item">
-                <span class="skill-dot dot-eng"></span>Java 17 (Core, OOP,
-                Streams)
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-eng"></span>Spring Boot
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-eng"></span>Spring Data JPA
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-eng"></span>Spring Security + JWT
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-eng"></span>APIs REST
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-eng"></span>Maven / Gradle
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-eng"></span>JUnit 5 + Mockito
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-eng"></span>Docker
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-eng"></span>Git / GitHub
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-eng"></span>PostgreSQL
-              </div>
-            </div>
-          </div>
-          <div class="skill-col-divider"></div>
-          <div class="skill-col skill-col-data">
-            <div class="skill-col-header">
-              <span class="skill-col-tag" data-i18n="skills.data.tag"
-                >Background sólido</span
-              >
-              <h3 data-i18n="skills.data.title">Dados & Analytics</h3>
-            </div>
-            <div class="skill-list">
-              <div class="skill-item">
-                <span class="skill-dot dot-data"></span>Python
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-data"></span>SQL Avançado
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-data"></span>Apache Spark
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-data"></span>Airflow
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-data"></span>dbt (Data Build Tool)
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-data"></span>Power BI
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-data"></span>BigQuery / Snowflake
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-data"></span>ETL / ELT
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-data"></span>Data Modeling
-              </div>
-              <div class="skill-item">
-                <span class="skill-dot dot-data"></span>Pandas / NumPy
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="skills-bridge">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-          >
-            <polygon
-              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-            />
-          </svg>
-          <p data-i18n="skills.bridge">
-            Diferencial único: entendo profundamente os dois lados — sei
-            construir a API e saber exatamente quais dados ela precisa expor e
-            por quê.
-          </p>
-        </div>
-      </div>
-    </section>
+      <!-- ── 9. CONTATO ── -->
+      <section class="section" id="contato" aria-labelledby="contato-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="label eyebrow"><span>07</span> — <span data-i18n="contact.eyebrow">Contato</span></p>
+            <h2 class="display contact-title" id="contato-title" data-i18n="contact.title">Vamos construir algo <em>juntos</em>?</h2>
+          </header>
 
-    <!-- PROJETOS -->
-    <section id="projetos" class="section-projects">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-num">04</span>
-          <h2 data-i18n="projects.title">Projetos</h2>
-        </div>
-        <div class="projects-filter">
-          <button
-            class="filter-btn active"
-            data-filter="all"
-            data-i18n="projects.filter.all"
-          >
-            Todos
-          </button>
-          <button
-            class="filter-btn"
-            data-filter="eng"
-            data-i18n="projects.filter.eng"
-          >
-            Java / Backend
-          </button>
-          <button
-            class="filter-btn"
-            data-filter="data"
-            data-i18n="projects.filter.data"
-          >
-            Dados
-          </button>
-          <button
-            class="filter-btn"
-            data-filter="bridge"
-            data-i18n="projects.filter.bridge"
-          >
-            Dados + Eng.
-          </button>
-          <button
-            class="filter-btn"
-            data-filter="fullstack"
-            data-i18n="projects.filter.fullstack"
-          >
-            Full-Stack
-          </button>
-        </div>
-        <div class="projects-list" id="projectsList">
-          <div class="project-row" data-category="eng">
-            <div class="project-meta">
-              <span class="project-num">01</span>
-              <span class="project-type type-eng" data-i18n="projects.type.java"
-                >Java · Backend</span
-              >
-            </div>
-            <div class="project-info">
-              <h3 data-i18n="projects.p1.title">CRUD com JDBC Puro</h3>
-              <p data-i18n="projects.p1.desc">
-                Aplicação de console em Java para estudo aprofundado da API JDBC
-                sem uso de ORM: conexão com MySQL via Docker, CRUD completo de
-                duas entidades relacionadas (Producer/Anime) com
-                PreparedStatement, além de exploração de RowSet, transações,
-                CallableStatement e metadados de banco.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">Java 17</span
-                ><span class="project-tag">JDBC</span
-                ><span class="project-tag">MySQL</span
-                ><span class="project-tag">Docker</span
-                ><span class="project-tag">Maven</span
-                ><span class="project-tag">Lombok</span
-                ><span class="project-tag">Log4j2</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a
-                href="https://github.com/brunucoelho/jdbc-curso-dev-dojo"
-                target="_blank"
-                rel="noopener"
-                class="project-link"
-                >GitHub ↗</a
-              >
-              <!-- <a
-                href="https://www.brunucoelho.dev"
-                target="_blank"
-                rel="noopener"
-                class="project-link project-link-demo"
-                data-i18n="projects.demo"
-                >Demo ↗</a
-              > -->
-            </div>
-          </div>
-
-          <!-- <div class="project-row project-row-featured" data-category="bridge">
-            <div class="project-meta">
-              <span class="project-num">02</span>
-              <span
-                class="project-type type-bridge"
-                data-i18n="projects.type.bridge"
-                >Dados + Eng.</span
-              >
-            </div>
-            <div class="project-info">
-              <h3 data-i18n="projects.p2.title">
-                Data Analytics API
-                <span class="featured-tag" data-i18n="projects.featured"
-                  >Destaque</span
-                >
-              </h3>
-              <p data-i18n="projects.p2.desc">
-                Pipeline de dados em Python processando dados de vendas + API
-                Java expondo os resultados analíticos em tempo real. Une os dois
-                mundos em uma solução end-to-end.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">Java 17</span
-                ><span class="project-tag">JDBC</span
-                ><span class="project-tag">MySQL</span
-                ><span class="project-tag">Docker</span
-                ><span class="project-tag">Maven</span
-                ><span class="project-tag">Lombok</span
-                ><span class="project-tag">Log4j2</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a
-                href="https://github.com/brunucoelho"
-                target="_blank"
-                rel="noopener"
-                class="project-link"
-                >GitHub ↗</a
-              >
-            </div>
-          </div> -->
-
-          <div class="project-row" data-category="eng">
-            <div class="project-meta">
-              <span class="project-num">02</span>
-              <span class="project-type type-eng" data-i18n="projects.type.java"
-                >Java · Backend</span
-              >
-            </div>
-            <div class="project-info">
-              <h3 data-i18n="projects.p3.title">Board de Tarefas com Java</h3>
-              <p data-i18n="projects.p3.desc">
-                Aplicação de console em Java para gerenciamento de boards de tarefas no estilo Kanban, com foco no estudo aprofundado da API JDBC sem uso de ORM: conexão com MySQL via Docker, persistência de quatro entidades relacionadas (Board, Coluna, Card e Bloqueio) com PreparedStatement, controle transacional manual (commit/rollback), versionamento do schema com Liquibase e regras de negócio para mover, bloquear, desbloquear e cancelar cards entre as colunas.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">Java 17</span><span class="project-tag">JDBC</span><span class="project-tag">MySQL</span><span class="project-tag">Docker</span><span class="project-tag">Gradle</span><span class="project-tag">Liquibase</span><span class="project-tag">Lombok</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a
-                href="https://github.com/brunucoelho/board-challenger-java"
-                target="_blank"
-                rel="noopener"
-                class="project-link"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
-
-          <!-- <div class="project-row" data-category="data">
-            <div class="project-meta">
-              <span class="project-num">04</span>
-              <span
-                class="project-type type-data"
-                data-i18n="projects.type.data"
-                >Dados · Analytics</span
-              >
-            </div>
-            <div class="project-info">
-              <h3 data-i18n="projects.p4.title">
-                Pipeline de Dados com Airflow
-              </h3>
-              <p data-i18n="projects.p4.desc">
-                Pipeline automatizado processando +2M registros/dia, com
-                orquestração via Airflow, transformações dbt e dashboards no
-                Power BI. Redução de 60% no tempo de atualização.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">Python</span
-                ><span class="project-tag">Airflow</span
-                ><span class="project-tag">dbt</span
-                ><span class="project-tag">BigQuery</span
-                ><span class="project-tag">Power BI</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a
-                href="https://github.com/brunucoelho"
-                target="_blank"
-                rel="noopener"
-                class="project-link"
-                >GitHub ↗</a
-              >
-            </div>
-          </div> -->
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIÊNCIA -->
-    <section id="experiencia" class="section-exp">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-num">05</span>
-          <h2 data-i18n="exp.title">Experiência</h2>
-        </div>
-        <div class="exp-list">
-          <div class="exp-item">
-            <div class="exp-period">
-              Jun 2024 — <span data-i18n="exp.present">Presente</span>
-            </div>
-            <div class="exp-body">
-              <div class="exp-header">
-                <h3 data-i18n="exp.e1.role">Analista de Dados Sênior</h3>
-                <span class="exp-company"
-                  >Equatorial Energia · Goiânia, GO</span
-                >
-              </div>
-              <ul class="exp-bullets">
-                <li data-i18n="exp.e1.b1">
-                  Liderança e gerenciamento de projetos analíticos internos com
-                  métodos ágeis, garantindo entregas de alto valor e sinergia
-                  entre times.
-                </li>
-                <li data-i18n="exp.e1.b2">
-                  Desenvolvimento de dashboards dinâmicos e relatórios
-                  estratégicos para a alta gestão, traduzindo dados complexos em
-                  insights acionáveis.
-                </li>
-                <li data-i18n="exp.e1.b3">
-                  Diagnóstico e otimização de fluxos de trabalho via Matriz
-                  RACI, SIPOC e mapeamento de processos, elevando a maturidade
-                  de dados das áreas.
-                </li>
-                <li data-i18n="exp.e1.b4">
-                  Estruturação de POPs, Normas e documentação de indicadores,
-                  assegurando confiabilidade e consistência das métricas
-                  organizacionais.
-                </li>
-              </ul>
-              <div class="exp-tags">
-                <span class="exp-tag">Python</span
-                ><span class="exp-tag">SQL</span
-                ><span class="exp-tag">Power BI</span
-                ><span class="exp-tag">Snowflake</span
-                ><span class="exp-tag">Airflow</span
-                ><span class="exp-tag">BigQuery</span
-                ><span class="exp-tag">dbt</span
-                ><span class="exp-tag">Scrum</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="exp-item">
-            <div class="exp-period">Mar 2024 — Jun 2024</div>
-            <div class="exp-body">
-              <div class="exp-header">
-                <h3 data-i18n="exp.e2.role">Analista de Dados Pleno</h3>
-                <span class="exp-company">IADVH · São Luís, MA</span>
-              </div>
-              <ul class="exp-bullets">
-                <li data-i18n="exp.e2.b1">
-                  Desenvolvimento e implementação de bancos de dados, fluxos de
-                  coleta e estratégias de integração de fontes primárias e
-                  secundárias.
-                </li>
-                <li data-i18n="exp.e2.b2">
-                  Interpretação de dados via métodos estatísticos, gerando
-                  relatórios de progresso e análises preditivas para suporte à
-                  decisão.
-                </li>
-                <li data-i18n="exp.e2.b3">
-                  Domínio na extração e manutenção de dados no TOTVS RM,
-                  garantindo integridade dos dados de negócio em sistemas
-                  legados.
-                </li>
-              </ul>
-              <div class="exp-tags">
-                <span class="exp-tag">SQL</span
-                ><span class="exp-tag">Python</span
-                ><span class="exp-tag">TOTVS RM</span
-                ><span class="exp-tag">Power BI</span
-                ><span class="exp-tag">Data Modeling</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="exp-item">
-            <div class="exp-period">Mar 2023 — Mar 2024</div>
-            <div class="exp-body">
-              <div class="exp-header">
-                <h3 data-i18n="exp.e3.role">
-                  Estagiário de Desenvolvimento de Software
-                </h3>
-                <span class="exp-company">ALCOA · São Luís, MA</span>
-              </div>
-              <ul class="exp-bullets">
-                <li data-i18n="exp.e3.b1">
-                  Criação de APIs RESTful robustas e desenvolvimento de sistemas
-                  alinhados aos objetivos de negócio, com foco em código
-                  testável e escalável.
-                </li>
-                <li data-i18n="exp.e3.b2">
-                  Participação ativa em times ágeis (Scrum), colaborando em
-                  Planning, Daily e Review com entregas preditivas e alinhamento
-                  com stakeholders.
-                </li>
-                <li data-i18n="exp.e3.b3">
-                  Automação da Governança de EHS via Power BI, Power Apps,
-                  Infield, Forms e SharePoint, reduzindo trabalho operacional de
-                  diversas áreas.
-                </li>
-              </ul>
-              <div class="exp-tags">
-                <span class="exp-tag">Java</span
-                ><span class="exp-tag">Python</span
-                ><span class="exp-tag">Power BI</span
-                ><span class="exp-tag">SQL</span
-                ><span class="exp-tag">Scrum</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="exp-item">
-            <div class="exp-period">Set 2020 — Mar 2023</div>
-            <div class="exp-body">
-              <div class="exp-header">
-                <h3 data-i18n="exp.e4.role">Engenheiro Civil</h3>
-                <span class="exp-company"
-                  >Amorim Coutinho Incorporada · São Luís, MA</span
-                >
-              </div>
-              <ul class="exp-bullets">
-                <li data-i18n="exp.e4.b1">
-                  Desenvolvimento e manutenção de dashboards de controle e
-                  automatização de processos manuais com Power Query.
-                </li>
-                <li data-i18n="exp.e4.b2">
-                  Monitoramento de escopo, controle documental e apontamento de
-                  não conformidades, mitigando retrabalhos e custos extras.
-                </li>
-                <li data-i18n="exp.e4.b3">
-                  Elaboração de orçamentos complexos e levantamento de
-                  quantitativos para planejamento estratégico do portfólio de
-                  projetos.
-                </li>
-              </ul>
-              <div class="exp-tags">
-                <span class="exp-tag">Power BI</span
-                ><span class="exp-tag">Excel</span
-                ><span class="exp-tag">AutoCAD</span
-                ><span class="exp-tag">SQL</span
-                ><span class="exp-tag">Python</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCAÇÃO -->
-    <section id="educacao" class="section-edu">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-num">06</span>
-          <h2 data-i18n="edu.title">Formação</h2>
-        </div>
-        <div class="edu-grid">
-          <div class="edu-item">
-            <span class="edu-status edu-status-ongoing" data-i18n="edu.ongoing"
-              >Em andamento</span
-            >
-            <h3 data-i18n="edu.e1.title">MBA em Engenharia de Software</h3>
-            <p class="edu-school">MBA USP/Esalq</p>
-            <p class="edu-year" data-i18n="edu.e1.year">
-              Conclusão prevista: 2027
-            </p>
-          </div>
-          <div class="edu-item">
-            <span class="edu-status" data-i18n="edu.done">Concluído</span>
-            <h3 data-i18n="edu.e2.title">Graduação em Engenharia Civil</h3>
-            <p class="edu-school">UFMA — Universidade Federal do Maranhão</p>
-            <p class="edu-year">2022</p>
-          </div>
-          <div class="edu-item">
-            <span class="edu-status" data-i18n="edu.done">Concluído</span>
-            <h3 data-i18n="edu.e3.title">Graduação em Ciência e Tecnologia</h3>
-            <p class="edu-school">UFMA — Universidade Federal do Maranhão</p>
-            <p class="edu-year">2018</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTATO -->
-    <section id="contato" class="section-contact">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-num">07</span>
-          <h2 data-i18n="contact.title">Contato</h2>
-        </div>
-        <div class="contact-layout">
-          <div class="contact-text">
-            <p class="contact-lead" data-i18n="contact.lead">
-              Vamos conversar?
-            </p>
-            <p data-i18n="contact.desc">
-              Estou aberto a conversas sobre vagas de Engenharia de Software
-              (foco Java) e oportunidades na área de dados. Se quiser trocar uma
-              ideia, basta entrar em contato.
-            </p>
-          </div>
-          <div class="contact-links">
-            <a href="mailto:bruno-coelho@hotmail.com" class="contact-link">
-              <span class="contact-link-label">E-mail</span>
-              <span class="contact-link-value">bruno-coelho@hotmail.com ↗</span>
+          <div class="cta-grid">
+            <a class="cta-card cta-card-primary reveal" href="mailto:bruno-coelho@hotmail.com">
+              <span class="label" data-i18n="contact.c1.label">Tenho uma vaga</span>
+              <span class="cta-title h3" data-i18n="contact.c1.title">Me mande um e&#8209;mail com a descrição da vaga.</span>
+              <span class="cta-value">bruno-coelho@hotmail.com <span class="cta-arrow" aria-hidden="true">→</span></span>
             </a>
-            <a
-              href="https://linkedin.com/in/brunucoelho"
-              target="_blank"
-              rel="noopener"
-              class="contact-link"
-            >
-              <span class="contact-link-label">LinkedIn</span>
-              <span class="contact-link-value"
-                >linkedin.com/in/brunucoelho ↗</span
-              >
-            </a>
-            <a
-              href="https://github.com/brunucoelho"
-              target="_blank"
-              rel="noopener"
-              class="contact-link"
-            >
-              <span class="contact-link-label">GitHub</span>
-              <span class="contact-link-value">github.com/brunucoelho ↗</span>
+            <a class="cta-card reveal" href="https://linkedin.com/in/brunucoelho" target="_blank" rel="noopener">
+              <span class="label" data-i18n="contact.c2.label">Vamos conectar</span>
+              <span class="cta-title h3" data-i18n="contact.c2.title">Trocar uma ideia sobre Java, dados ou carreira.</span>
+              <span class="cta-value">linkedin.com/in/brunucoelho <span class="cta-arrow" aria-hidden="true">↗</span></span>
             </a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- FOOTER -->
-    <footer>
-      <div class="container footer-inner">
-        <span class="footer-logo">brunucoelho.dev</span>
-        <span class="footer-copy" data-i18n="footer.copy"
-          >Feito por @brunucoelho · 2026</span
-        >
+    <!-- ── 10. RODAPÉ ── -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="footer-name">Bruno Coelho</p>
+          <p class="footer-note" data-i18n="footer.note">Feito à mão com HTML, CSS e JS — sem frameworks.</p>
+        </div>
+        <ul class="footer-links" role="list">
+          <li><a class="text-link" href="https://github.com/brunucoelho" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a class="text-link" href="https://linkedin.com/in/brunucoelho" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a class="text-link" href="https://instagram.com/brunucoelho" target="_blank" rel="noopener">Instagram ↗</a></li>
+          <li><a class="text-link" href="mailto:bruno-coelho@hotmail.com">E-mail</a></li>
+        </ul>
+        <p class="footer-copy label">© <span id="year">2026</span> · brunucoelho.dev</p>
+        <a class="footer-top label" href="#topo" data-i18n="footer.top">Voltar ao topo ↑</a>
       </div>
     </footer>
   </body>
