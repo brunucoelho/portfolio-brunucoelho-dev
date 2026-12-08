@@ -1,0 +1,15 @@
+{
+  "updatedAt": "2026-12-08",
+  "items": [
+    {
+      "kind": { "pt": "Estudando", "en": "Studying" },
+      "title": { "pt": "MBA em Engenharia de Software — USP/Esalq", "en": "MBA in Software Engineering — USP/Esalq" },
+      "note": { "pt": "Conclusão prevista para 2027.", "en": "Expected to finish in 2027." }
+    },
+    {
+      "kind": { "pt": "Construindo", "en": "Building" },
+      "title": { "pt": "Este portfólio como conteúdo versionado", "en": "This portfolio as versioned content" },
+      "note": { "pt": "Conteúdo separado da interface, com schema validado no build — a mesma disciplina de um projeto de dados.", "en": "Content separated from the UI, with schemas validated at build time — the same discipline as a data project." }
+    }
+  ]
+}

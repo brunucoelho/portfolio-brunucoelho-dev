@@ -1,0 +1,22 @@
+[
+  {
+    "q": { "pt": "Que tipo de vaga você procura?", "en": "What kind of role are you looking for?" },
+    "a": { "pt": "Analista de Dados, Analytics Engineer ou Engenheiro de Dados. Meu ponto forte é o trecho entre a fonte e a decisão: modelar, transformar, orquestrar e entregar indicadores confiáveis.", "en": "Data Analyst, Analytics Engineer or Data Engineer. My strength is the stretch between source and decision: modeling, transforming, orchestrating and delivering reliable metrics." }
+  },
+  {
+    "q": { "pt": "Qual é a sua experiência com dados no dia a dia?", "en": "What is your day-to-day data experience?" },
+    "a": { "pt": "Na Equatorial Energia, desde junho de 2024, lidero projetos analíticos e entrego dashboards e relatórios para a alta gestão. Antes, no IADVH, modelei bancos, integrei fontes e extraí dados do TOTVS RM.", "en": "At Equatorial Energia, since June 2024, I lead analytics projects and deliver dashboards and reports to senior leadership. Before that, at IADVH, I modeled databases, integrated sources and extracted data from TOTVS RM." }
+  },
+  {
+    "q": { "pt": "O que a passagem por desenvolvimento de software agrega?", "en": "What does your software development background add?" },
+    "a": { "pt": "No estágio na Alcoa criei APIs RESTful em um time Scrum, e meus projetos em Java exercitam transações e schema versionado. Isso se traduz em pipelines com versionamento, código legível e cuidado com integridade.", "en": "As an intern at Alcoa I built RESTful APIs in a Scrum team, and my Java projects exercise transactions and versioned schemas. That translates into pipelines with version control, readable code and care for integrity." }
+  },
+  {
+    "q": { "pt": "Qual seu nível de inglês?", "en": "What is your English level?" },
+    "a": { "pt": "Leio documentação e conteúdo técnico em inglês no dia a dia. A conversação está em evolução, com estudo contínuo.", "en": "I read technical documentation and content in English every day. My spoken English is improving through continuous study." }
+  },
+  {
+    "q": { "pt": "Você trabalha remoto?", "en": "Do you work remotely?" },
+    "a": { "pt": "Sim. Moro em Goiânia (GO) e estou aberto a vagas remotas e híbridas. Realocação pode ser conversada conforme a oportunidade.", "en": "Yes. I live in Goiânia, Brazil, and I’m open to remote and hybrid roles. Relocation can be discussed depending on the opportunity." }
+  }
+]

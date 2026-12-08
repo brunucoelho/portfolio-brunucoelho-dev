@@ -1,0 +1,15 @@
+{
+  "role": { "pt": "Analista de Dados Pleno", "en": "Data Analyst (Mid-level)" },
+  "company": "IADVH",
+  "period": "Mar 2024 — Jun 2024",
+  "startDate": "2024-03",
+  "endDate": "2024-06",
+  "location": "São Luís, MA",
+  "summary": { "pt": "Bancos de dados, coleta, integração de fontes e análise estatística para apoio à decisão.", "en": "Databases, data collection, source integration and statistical analysis for decision support." },
+  "highlights": [
+    { "pt": "Modelei e implementei bancos de dados, fluxos de coleta e a integração de fontes primárias e secundárias.", "en": "Modeled and implemented databases, data collection flows and the integration of primary and secondary sources." },
+    { "pt": "Apliquei métodos estatísticos para gerar relatórios de progresso e análises preditivas de apoio à decisão.", "en": "Applied statistical methods to produce progress reports and predictive analyses for decision support." },
+    { "pt": "Extraí e mantive dados do TOTVS RM, garantindo a integridade dos dados de negócio em sistema legado.", "en": "Extracted and maintained data from TOTVS RM, ensuring business data integrity in a legacy system." }
+  ],
+  "skills": ["SQL", "Python", "Modelagem de dados", "Integração de fontes", "Estatística", "TOTVS RM", "Power BI"]
+}

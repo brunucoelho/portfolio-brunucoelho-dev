@@ -1,0 +1,15 @@
+{
+  "role": { "pt": "Engenheiro Civil", "en": "Civil Engineer" },
+  "company": "Amorim Coutinho",
+  "period": { "pt": "Set 2020 — Mar 2023", "en": "Sep 2020 — Mar 2023" },
+  "startDate": "2020-09",
+  "endDate": "2023-03",
+  "location": "São Luís, MA",
+  "summary": { "pt": "Onde os dados entraram: automação de processos e dashboards de controle de obras.", "en": "Where data came in: process automation and construction control dashboards." },
+  "highlights": [
+    { "pt": "Automatizei processos manuais e mantive dashboards de controle com Power Query e Power BI.", "en": "Automated manual processes and maintained control dashboards with Power Query and Power BI." },
+    { "pt": "Monitorei escopo e controle documental, apontando não conformidades para evitar retrabalho e custos extras.", "en": "Tracked scope and document control, flagging non-conformities to prevent rework and extra costs." },
+    { "pt": "Elaborei orçamentos e levantamentos de quantitativos para o planejamento do portfólio de obras.", "en": "Prepared budgets and quantity surveys to plan the construction project portfolio." }
+  ],
+  "skills": ["Power BI", "Power Query", "Excel", "SQL", "Python"]
+}

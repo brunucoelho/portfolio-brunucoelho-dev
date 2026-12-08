@@ -1,0 +1,41 @@
+---
+title: { pt: "Modelagem transacional de um board Kanban", en: "Transactional modeling of a Kanban board" }
+slug: board-kanban
+summary:
+  pt: "Como mover, bloquear e cancelar cards entre colunas sem nunca deixar o banco em estado inconsistente?"
+  en: "How do you move, block and cancel cards across columns without ever leaving the database inconsistent?"
+role: { pt: "Projeto de estudo", en: "Study project" }
+featured: true
+order: 3
+domain: Modelagem de Dados
+repoName: board-challenger-java
+repoUrl: https://github.com/brunucoelho/board-challenger-java
+stack: [SQL, MySQL, Modelagem de dados, Liquibase, Docker, Java, JDBC, Gradle]
+highlights:
+  - { pt: "Quatro entidades relacionadas — Board, Coluna, Card e Bloqueio — persistidas sem ORM.", en: "Four related entities — Board, Column, Card and Block — persisted without an ORM." }
+  - { pt: "Controle transacional manual (`commit`/`rollback`) em cada regra de negócio.", en: "Manual transaction control (`commit`/`rollback`) around every business rule." }
+  - { pt: "Schema versionado com Liquibase e MySQL rodando em Docker.", en: "Schema versioned with Liquibase and MySQL running in Docker." }
+visual:
+  type: er
+  nodes: [Board, { pt: Coluna, en: Column }, Card, { pt: Bloqueio, en: Block }]
+  highlight: 2
+  foot: [BEGIN, UPDATE card, COMMIT]
+---
+
+## Contexto e problema
+
+Em um board de tarefas, cada movimento altera o estado dos dados. Uma falha no meio do caminho não pode deixar registros pela metade.
+
+## Solução e arquitetura
+
+Aplicação de console em Java com quatro entidades relacionadas em MySQL: Board, Coluna, Card e Bloqueio, com regras para mover, bloquear, desbloquear e cancelar cards.
+
+## Decisões técnicas
+
+- **Sem ORM**: SQL executado com `PreparedStatement`.
+- **Transações manuais**: cada regra de negócio confirma tudo ou desfaz tudo.
+- **Liquibase**: as mudanças de schema ficam versionadas.
+
+## Resultados
+
+Prática direta de modelagem relacional, integridade e versionamento de schema — base para qualquer camada de dados.

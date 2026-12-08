@@ -1,46 +1,59 @@
 # brunucoelho.dev
 
-Portfólio de Bruno Coelho: Analytics Engineer em transição para backend Java.
+Portfólio de Bruno Coelho — Analytics Engineer. Posicionado para vagas de **Analista de Dados, Analytics Engineer e Engenheiro de Dados**.
 
-Site estático em HTML, CSS e JS puros, sem frameworks e sem build. Pode ser publicado direto no GitHub Pages (o domínio está em `CNAME`).
+Next.js (App Router) + TypeScript + MDX, exportado como site estático para o GitHub Pages.
 
-## Estrutura
-
-```text
-├── index.html          # conteúdo em PT-BR (fonte da verdade)
-├── css/
-│   ├── variables.css   # design tokens (cores, tipografia, espaçamento, motion), light + dark
-│   ├── style.css       # componentes e seções, só usando os tokens
-│   └── src/photo1.png
-├── js/
-│   ├── i18n.js         # traduções EN-US (o PT é lido do próprio HTML)
-│   └── main.js         # tema, navbar, menu mobile, scroll-spy, FAQ, reveal
-└── cv/                 # (opcional) PDFs do currículo
-```
-
-## Seções
-
-Navbar → Hero → faixa de stack → Projetos → Como eu construo → Sobre → Stack → Experiência + Formação → FAQ → Contato → Rodapé.
-
-## Design system
-
-- **Paleta papel + tinta**: fundo `#F5F2E9`, texto `#0A1428`, azul `#1B3BFF` usado só como acento (≤5% da tela).
-- **Tipografia**: Funnel Display (títulos), Funnel Sans (texto), JetBrains Mono (rótulos e código).
-- **Tokens semânticos** (`--color-bg`, `--color-text`…): o dark mode só troca valores em `variables.css`.
-- Tema segue `prefers-color-scheme` na primeira visita, depois fica salvo, sem flash no carregamento.
-
-## Como editar
-
-- **Texto em português**: edite direto no `index.html`.
-- **Texto em inglês**: edite a chave correspondente (`data-i18n="..."`) em `js/i18n.js`.
-- **Tag de stack "em estudo"**: adicione a classe `tag-study` (borda tracejada). Remova quando a tecnologia aparecer em um projeto.
-- **Botão "Currículo"**: coloque `cv/bruno-coelho-cv-pt.pdf` e `cv/bruno-coelho-cv-en.pdf` e troque `data-ready="false"` para `"true"` no link `#cvLink` do `index.html`.
-- **Idioma via URL**: `?lang=en` ou `?lang=pt`.
-
-## Rodar localmente
+## Rodar
 
 ```bash
-python -m http.server 5173
+npm install
+npm run dev        # http://localhost:3000 (mostra rascunhos)
+npm run build      # gera ./out (sem rascunhos)
 ```
 
-Depois, é só abrir `http://localhost:5173`.
+## Arquitetura
+
+Duas camadas:
+
+| Camada | Rotas |
+| --- | --- |
+| Núcleo profissional | `/`, `/sobre`, `/projetos`, `/projetos/[slug]`, `/contato` |
+| Acervo vivo | `/lab`, `/lab/skills`, `/lab/skills/[slug]`, `/brag` |
+
+```text
+content/        fonte única de verdade do conteúdo
+src/app/        rotas e estilos (variables.css = design tokens)
+src/components/ ui/ · sections/ · layout/ · mdx/
+src/lib/        content.ts (leitura e validação) · filters.ts
+src/types/      content.ts (schemas Zod → tipos)
+public/         imagens, CVs, CNAME
+```
+
+## Adicionar conteúdo
+
+Copie um arquivo da mesma coleção e edite. O schema está em `src/types/content.ts`; um campo errado interrompe o build informando o arquivo.
+
+| O quê | Onde | Formato |
+| --- | --- | --- |
+| Bio, links, disponibilidade, números de impacto | `content/profile/profile.json` | JSON |
+| Hard skills por domínio | `content/profile/hard-skills.json` | JSON |
+| Experiência | `content/experience/` | JSON |
+| Certificação | `content/certifications/` | JSON |
+| Projeto | `content/projects/<slug>.mdx` (+ `<slug>.en.mdx` opcional) | MDX |
+| Entrega / marco | `content/brag/` | frontmatter |
+| Playbook `skills.md` | `content/skills/` | Markdown |
+| Artigo, post, talk, vídeo | `content/content-created/` | frontmatter |
+| Livro ou artigo lido | `content/reading/` | frontmatter |
+
+- **Rascunho:** `draft: true` aparece só no `npm run dev`. Os arquivos `exemplo.*` são modelos e não são publicados.
+- **Abas do Lab e seção de certificações** só aparecem quando há algo publicado.
+- **Idiomas:** um texto pode ser `"texto"` ou `{ "pt": "...", "en": "..." }`. O Lab é só em português.
+- **Skill ligada a projetos:** os nomes em `match` (hard-skills) precisam bater com `stack` (projetos) ou `skills` (experiência).
+- **Currículo:** substitua os PDFs em `public/cv/` (hoje são placeholders) e mude `cv.ready` para `true` em `profile.json`.
+
+## Publicação
+
+Push na `main` dispara `.github/workflows/deploy.yml`.
+
+> Antes do primeiro merge: em **Settings → Pages → Build and deployment → Source**, selecione **GitHub Actions** e confirme o domínio `brunucoelho.dev`.

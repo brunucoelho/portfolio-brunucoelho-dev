@@ -1,0 +1,17 @@
+## Context and problem
+
+Before relying on abstractions, it pays to understand connections, prepared statements, transactions and metadata.
+
+## Solution and architecture
+
+A Java console app connected to MySQL in Docker, with CRUD for two related entities.
+
+## Technical decisions
+
+- `PreparedStatement` to parameterize queries.
+- `CallableStatement` to call database routines.
+- `DatabaseMetaData` to inspect the schema at runtime.
+
+## Results
+
+A practical foundation in SQL and transactional behavior.

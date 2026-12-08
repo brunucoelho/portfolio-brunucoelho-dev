@@ -1,0 +1,5 @@
+[
+  { "title": { "pt": "MBA em Engenharia de Software", "en": "MBA in Software Engineering" }, "school": "USP / Esalq", "status": { "pt": "Em andamento · 2027", "en": "In progress · 2027" }, "ongoing": true },
+  { "title": { "pt": "Engenharia Civil", "en": "B.S. in Civil Engineering" }, "school": { "pt": "UFMA — Universidade Federal do Maranhão", "en": "UFMA — Federal University of Maranhão" }, "status": "2022" },
+  { "title": { "pt": "Ciência e Tecnologia", "en": "B.S. in Science and Technology" }, "school": { "pt": "UFMA — Universidade Federal do Maranhão", "en": "UFMA — Federal University of Maranhão" }, "status": "2018" }
+]

@@ -1,0 +1,17 @@
+## Context and problem
+
+On a task board, every move changes the state of the data. A failure halfway through must not leave partial records.
+
+## Solution and architecture
+
+A Java console app with four related entities in MySQL: Board, Column, Card and Block, with rules to move, block, unblock and cancel cards.
+
+## Technical decisions
+
+- **No ORM**: SQL executed with `PreparedStatement`.
+- **Manual transactions**: each business rule commits everything or rolls everything back.
+- **Liquibase**: schema changes are versioned.
+
+## Results
+
+Hands-on relational modeling, integrity and schema versioning — the foundation of any data layer.

@@ -1,0 +1,44 @@
+---
+title: { pt: "Acesso a banco sem abstrações", en: "Database access without abstractions" }
+slug: jdbc-crud
+summary:
+  pt: "Entender o que acontece entre a aplicação e o banco antes de confiar em uma ferramenta que esconde isso."
+  en: "Understanding what happens between application and database before trusting a tool that hides it."
+role: { pt: "Projeto de estudo", en: "Study project" }
+order: 4
+domain: Modelagem de Dados
+repoName: jdbc-curso-dev-dojo
+repoUrl: https://github.com/brunucoelho/jdbc-curso-dev-dojo
+stack: [SQL, MySQL, Docker, Java, JDBC, Maven]
+highlights:
+  - { pt: "CRUD completo de duas entidades relacionadas (Producer e Anime).", en: "Full CRUD for two related entities (Producer and Anime)." }
+  - { pt: "Exploração de `RowSet`, `CallableStatement`, transações e metadados do banco.", en: "Hands-on with `RowSet`, `CallableStatement`, transactions and database metadata." }
+  - { pt: "MySQL em Docker, build com Maven e logs com Log4j2.", en: "MySQL in Docker, Maven build and Log4j2 logging." }
+visual:
+  type: check
+  title: "Producer  1 ──< N  Anime"
+  items:
+    - Connection · MySQL (Docker)
+    - PreparedStatement
+    - CallableStatement
+    - { pt: Transações, en: Transactions }
+    - DatabaseMetaData
+---
+
+## Contexto e problema
+
+Antes de depender de abstrações, vale entender conexões, comandos preparados, transações e metadados.
+
+## Solução e arquitetura
+
+Aplicação de console em Java conectada a um MySQL em Docker, com CRUD de duas entidades relacionadas.
+
+## Decisões técnicas
+
+- `PreparedStatement` para parametrizar as consultas.
+- `CallableStatement` para chamar rotinas no banco.
+- `DatabaseMetaData` para inspecionar o schema em tempo de execução.
+
+## Resultados
+
+Base prática de SQL e comportamento transacional.

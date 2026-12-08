@@ -1,0 +1,17 @@
+## Context and problem
+
+An analysis loses value when it only travels as a spreadsheet. The goal was to make it consumable by other systems.
+
+## Solution and architecture
+
+Sales data goes through a Python pipeline, becomes analytical tables and is exposed by a Java API.
+
+## Technical decisions
+
+- **Python** for processing, decoupled from delivery.
+- **Analytical tables** as the contract between pipeline and consumers.
+- **Docker** to reproduce the environment.
+
+## Results
+
+An end-to-end solution, from data source to consumption.

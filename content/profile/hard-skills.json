@@ -1,0 +1,64 @@
+[
+  {
+    "domain": { "pt": "Linguagens", "en": "Languages" },
+    "description": { "pt": "Onde a análise e a transformação acontecem.", "en": "Where analysis and transformation happen." },
+    "skills": [
+      { "name": { "pt": "SQL avançado", "en": "Advanced SQL" }, "match": ["SQL"] },
+      { "name": "Python", "match": ["Python"] },
+      { "name": "Pandas · NumPy" },
+      { "name": "Java · JDBC", "match": ["Java", "JDBC"] }
+    ]
+  },
+  {
+    "domain": { "pt": "Engenharia de Dados", "en": "Data Engineering" },
+    "description": { "pt": "Mover, orquestrar e processar dados com previsibilidade.", "en": "Moving, orchestrating and processing data predictably." },
+    "skills": [
+      { "name": "Airflow", "match": ["Airflow"] },
+      { "name": "ETL / ELT", "match": ["ETL / ELT"] },
+      { "name": "Apache Spark", "match": ["Apache Spark"] },
+      { "name": { "pt": "Integração de fontes", "en": "Source integration" }, "match": ["Integração de fontes"] },
+      { "name": "Docker", "match": ["Docker"] }
+    ]
+  },
+  {
+    "domain": "Analytics Engineering",
+    "description": { "pt": "Modelos confiáveis, testados e documentados.", "en": "Reliable, tested and documented models." },
+    "skills": [
+      { "name": "dbt", "match": ["dbt"] },
+      { "name": { "pt": "Modelagem de dados", "en": "Data modeling" }, "match": ["Modelagem de dados"] },
+      { "name": { "pt": "Documentação de indicadores", "en": "Metric documentation" }, "match": ["Documentação de indicadores"] },
+      { "name": "Liquibase", "match": ["Liquibase"] }
+    ]
+  },
+  {
+    "domain": { "pt": "BI & Análise", "en": "BI & Analysis" },
+    "description": { "pt": "Do número à decisão.", "en": "From numbers to decisions." },
+    "skills": [
+      { "name": "Power BI", "match": ["Power BI"] },
+      { "name": "Power Query", "match": ["Power Query"] },
+      { "name": { "pt": "Estatística aplicada", "en": "Applied statistics" }, "match": ["Estatística"] },
+      { "name": "Excel", "match": ["Excel"] }
+    ]
+  },
+  {
+    "domain": { "pt": "Bancos & Warehouses", "en": "Databases & Warehouses" },
+    "description": { "pt": "Onde os dados moram.", "en": "Where the data lives." },
+    "skills": [
+      { "name": "BigQuery", "match": ["BigQuery"] },
+      { "name": "Snowflake", "match": ["Snowflake"] },
+      { "name": "PostgreSQL" },
+      { "name": "MySQL", "match": ["MySQL"] },
+      { "name": "TOTVS RM", "match": ["TOTVS RM"] }
+    ]
+  },
+  {
+    "domain": { "pt": "Processo & Automação", "en": "Process & Automation" },
+    "description": { "pt": "O que coloca a entrega para andar.", "en": "What keeps delivery moving." },
+    "skills": [
+      { "name": "Git · GitHub" },
+      { "name": "Scrum", "match": ["Scrum"] },
+      { "name": "RACI · SIPOC", "match": ["RACI · SIPOC"] },
+      { "name": "Power Apps · SharePoint", "match": ["Power Apps"] }
+    ]
+  }
+]

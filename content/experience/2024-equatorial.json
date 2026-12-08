@@ -1,0 +1,16 @@
+{
+  "role": "Analytics Engineer",
+  "company": "Equatorial Energia",
+  "period": { "pt": "Jun 2024 — Presente", "en": "Jun 2024 — Present" },
+  "startDate": "2024-06",
+  "endDate": "Atual",
+  "location": "Goiânia, GO",
+  "summary": { "pt": "Projetos analíticos internos e indicadores estratégicos para a alta gestão de uma distribuidora de energia.", "en": "Internal analytics projects and strategic metrics for the leadership of a power distribution company." },
+  "highlights": [
+    { "pt": "Liderei projetos analíticos internos com Scrum, coordenando entregas entre times de negócio e dados.", "en": "Led internal analytics projects using Scrum, coordinating deliveries between business and data teams." },
+    { "pt": "Construí dashboards e relatórios estratégicos para a alta gestão, transformando dados complexos em indicadores acionáveis.", "en": "Built dashboards and strategic reports for senior leadership, turning complex data into actionable metrics." },
+    { "pt": "Estruturei POPs, normas e a documentação de indicadores, garantindo métricas consistentes e rastreáveis.", "en": "Structured SOPs, standards and metric documentation, keeping indicators consistent and traceable." },
+    { "pt": "Mapeei e redesenhei fluxos de trabalho (RACI, SIPOC), elevando a maturidade de dados das áreas.", "en": "Mapped and redesigned workflows (RACI, SIPOC), raising the data maturity of business units." }
+  ],
+  "skills": ["SQL", "Python", "dbt", "Airflow", "BigQuery", "Snowflake", "Power BI", "Documentação de indicadores", "RACI · SIPOC", "Scrum"]
+}

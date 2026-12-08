@@ -1,0 +1,43 @@
+---
+title: Data Analytics API
+slug: data-analytics-api
+summary:
+  pt: "Levar o resultado de um pipeline de dados até quem precisa consumi-lo — via API, não via planilha."
+  en: "Delivering the output of a data pipeline to whoever needs it — through an API, not a spreadsheet."
+featured: true
+order: 2
+domain: Analytics
+repoName: data-analytics-api
+stack: [Python, SQL, MySQL, Docker, Java, ETL / ELT]
+highlights:
+  - { pt: "Pipeline em Python processando dados de vendas.", en: "Python pipeline processing sales data." }
+  - { pt: "API em Java expondo os resultados analíticos para consumo por outros sistemas.", en: "Java API exposing the analytical results for other systems to consume." }
+  - { pt: "Solução ponta a ponta, da origem do dado ao consumo.", en: "End-to-end solution, from data source to consumption." }
+visual:
+  type: flow
+  steps:
+    - { key: in, label: { pt: "Dados de vendas", en: "Sales data" } }
+    - { key: py, label: { pt: "Pipeline Python", en: "Python pipeline" } }
+    - { key: db, label: { pt: "Tabelas analíticas", en: "Analytical tables" } }
+    - { key: api, label: { pt: "API de consumo", en: "Serving API" } }
+---
+
+{/* Enriqueça quando puder: link do repositório (repoUrl), modelo das tabelas e resultados medidos. */}
+
+## Contexto e problema
+
+O resultado de uma análise perde valor quando só circula em planilha. O objetivo era entregá-lo de forma consumível por outros sistemas.
+
+## Solução e arquitetura
+
+Dados de vendas passam por um pipeline em Python, viram tabelas analíticas e são expostos por uma API em Java.
+
+## Decisões técnicas
+
+- **Python** para o processamento, separado da camada de entrega.
+- **Tabelas analíticas** como contrato entre o pipeline e quem consome.
+- **Docker** para reproduzir o ambiente.
+
+## Resultados
+
+Uma solução ponta a ponta, da origem do dado até o consumo.

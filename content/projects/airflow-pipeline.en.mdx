@@ -1,0 +1,18 @@
+## Context and problem
+
+Data feeding daily decisions was refreshed manually and slowly.
+
+## Solution and architecture
+
+An automated pipeline with chained stages: extract, transform, test and publish to Power BI.
+
+## Technical decisions
+
+- **Airflow** to orchestrate the stages and their dependencies.
+- **dbt** to keep transformations in versioned, testable SQL.
+- **BigQuery** as the analytical layer consumed by dashboards.
+
+## Results
+
+- More than **2 million records** processed per day.
+- **60% less time** to refresh dashboards.

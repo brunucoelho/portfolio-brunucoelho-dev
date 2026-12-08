@@ -1,0 +1,66 @@
+{
+  "name": "Bruno Coelho",
+  "siteUrl": "https://brunucoelho.dev",
+  "location": { "pt": "Goiânia, BR · Remoto", "en": "Goiânia, BR · Remote" },
+  "headline": {
+    "pt": "Transformo dados brutos em *decisões* confiáveis.",
+    "en": "I turn raw data into *decisions* you can trust."
+  },
+  "subheadline": {
+    "pt": "SQL, Python, dbt e Airflow para modelar, orquestrar e entregar dados que a gestão realmente usa — com métricas documentadas e rastreáveis.",
+    "en": "SQL, Python, dbt and Airflow to model, orchestrate and deliver data that leadership actually uses — with documented, traceable metrics."
+  },
+  "roles": ["Analytics Engineer", "Data Analyst", "Data Engineer"],
+  "seoTitle": "Bruno Coelho — Analytics Engineer · Dados",
+  "seoDescription": "Bruno Coelho — Analytics Engineer. SQL, Python, dbt, Airflow, BigQuery, Snowflake e Power BI. Análise de dados, analytics engineering e engenharia de dados.",
+  "photoAlt": "Retrato de Bruno Coelho, de camiseta escura, olhando para o lado",
+  "photoCaption": {
+    "pt": "Bruno Coelho — engenheiro de formação, dados por escolha.",
+    "en": "Bruno Coelho — engineer by training, data by choice."
+  },
+  "availability": {
+    "open": true,
+    "label": { "pt": "Aberto a oportunidades em dados", "en": "Open to data roles" },
+    "detail": {
+      "pt": "Vagas de Analista de Dados, Analytics Engineer e Engenheiro de Dados. Remoto ou híbrido; realocação pode ser conversada.",
+      "en": "Data Analyst, Analytics Engineer and Data Engineer roles. Remote or hybrid; open to discussing relocation."
+    }
+  },
+  "current": "Analytics Engineer @ Equatorial Energia",
+  "bio": [
+    {
+      "pt": "Comecei na engenharia civil, onde automatizar planilhas e dashboards virou meu atalho favorito. Daí para os dados foi um passo: modelei bancos, construí pipelines e transformei números em decisões para a alta gestão de uma distribuidora de energia.",
+      "en": "I started out in civil engineering, where automating spreadsheets and dashboards became my favorite shortcut. Moving into data was a small step: I modeled databases, built pipelines and turned numbers into decisions for the leadership of a power distribution company."
+    },
+    {
+      "pt": "Hoje trabalho onde dado, engenharia e negócio se encontram. A passagem por desenvolvimento de software me deu hábitos que levo para cada pipeline: versionamento, código legível e integridade garantida na origem.",
+      "en": "Today I work where data, engineering and business meet. My time in software development gave me habits I bring to every pipeline: version control, readable code and integrity enforced at the source."
+    }
+  ],
+  "facts": [
+    {
+      "label": { "pt": "Formação", "en": "Education" },
+      "value": {
+        "pt": "Ciência e Tecnologia e Engenharia Civil (UFMA) · MBA em Engenharia de Software (USP/Esalq, em andamento)",
+        "en": "B.S. in Science and Technology and B.S. in Civil Engineering (UFMA) · MBA in Software Engineering (USP/Esalq, in progress)"
+      }
+    },
+    { "label": { "pt": "Base", "en": "Based in" }, "value": { "pt": "Goiânia, GO — aberto a remoto", "en": "Goiânia, Brazil — open to remote" } },
+    {
+      "label": { "pt": "Foco atual", "en": "Current focus" },
+      "value": { "pt": "Modelagem de dados, SQL, dbt, orquestração e BI", "en": "Data modeling, SQL, dbt, orchestration and BI" }
+    }
+  ],
+  "impact": [
+    { "value": "2M+", "label": { "pt": "registros processados por dia em pipeline com Airflow e dbt", "en": "records processed per day in an Airflow and dbt pipeline" } },
+    { "value": "−60%", "label": { "pt": "no tempo de atualização dos dashboards no Power BI", "en": "Power BI dashboard refresh time" } },
+    { "value": "2020", "label": { "pt": "automatizando processos e construindo dashboards desde então", "en": "automating processes and building dashboards ever since" } }
+  ],
+  "links": {
+    "email": "bruno-coelho@hotmail.com",
+    "linkedin": "https://linkedin.com/in/brunucoelho",
+    "github": "https://github.com/brunucoelho",
+    "instagram": "https://instagram.com/brunucoelho"
+  },
+  "cv": { "ready": false, "pt": "/cv/curriculo-bruno-coelho-pt.pdf", "en": "/cv/bruno-coelho-resume-en.pdf" }
+}

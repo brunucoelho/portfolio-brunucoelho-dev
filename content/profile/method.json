@@ -1,0 +1,14 @@
+[
+  {
+    "title": { "pt": "Pergunta de negócio antes do pipeline", "en": "Business question before pipeline" },
+    "text": { "pt": "Antes de escrever a primeira query, defino quem consome o dado e qual decisão ele sustenta. Indicador sem dono vira dashboard abandonado.", "en": "Before writing the first query, I define who consumes the data and which decision it supports. A metric without an owner becomes an abandoned dashboard." }
+  },
+  {
+    "title": { "pt": "Modelagem antes do código", "en": "Model first, code second" },
+    "text": { "pt": "Começo pelo schema: entidades, granularidade, relacionamentos e integridade. Transformações vêm depois — e são versionadas.", "en": "I start from the schema: entities, grain, relationships and integrity. Transformations come after — and they are versioned." }
+  },
+  {
+    "title": { "pt": "Métrica documentada e rastreável", "en": "Documented, traceable metrics" },
+    "text": { "pt": "Estruturei POPs, normas e documentação de indicadores. Cada número precisa ter definição, origem e um caminho para ser conferido.", "en": "I’ve written SOPs, standards and metric documentation. Every number needs a definition, a source and a way to be checked." }
+  }
+]

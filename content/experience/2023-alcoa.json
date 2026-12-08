@@ -1,0 +1,15 @@
+{
+  "role": { "pt": "Estagiário de Desenvolvimento de Software", "en": "Software Development Intern" },
+  "company": "Alcoa",
+  "period": "Mar 2023 — Mar 2024",
+  "startDate": "2023-03",
+  "endDate": "2024-03",
+  "location": "São Luís, MA",
+  "summary": { "pt": "Desenvolvimento de sistemas e automação de governança em um time ágil.", "en": "Systems development and governance automation in an agile team." },
+  "highlights": [
+    { "pt": "Automatizei a governança de EHS com Power BI, Power Apps, Infield, Forms e SharePoint, reduzindo trabalho manual em diversas áreas.", "en": "Automated EHS governance with Power BI, Power Apps, Infield, Forms and SharePoint, reducing manual work across several areas." },
+    { "pt": "Desenvolvi APIs RESTful e sistemas alinhados aos objetivos de negócio, com foco em código testável e escalável.", "en": "Developed RESTful APIs and business-aligned systems, with a focus on testable, scalable code." },
+    { "pt": "Atuei em time Scrum (Planning, Daily, Review) com entregas previsíveis e alinhamento com stakeholders.", "en": "Worked in a Scrum team (Planning, Daily, Review) with predictable deliveries and stakeholder alignment." }
+  ],
+  "skills": ["SQL", "Python", "Java", "Power BI", "Power Apps", "Scrum"]
+}

@@ -1,18 +1,31 @@
 {
   "name": "portfolio-brunucoelho-dev",
-  "version": "1.0.0",
-  "description": "Portfólio pessoal de Bruno Coelho — HTML, CSS e JS puro",
+  "version": "2.0.0",
+  "description": "Portfólio de Bruno Coelho — Dados & Analytics Engineering",
   "private": true,
+  "type": "module",
   "homepage": "https://brunucoelho.dev",
   "scripts": {
-    "lint": "npm run lint:html && npm run lint:css",
-    "lint:html": "htmlhint \"*.html\"",
-    "lint:css": "stylelint \"css/**/*.css\"",
-    "serve": "python -m http.server 8000"
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint:css": "stylelint \"src/**/*.css\""
+  },
+  "dependencies": {
+    "@mdx-js/mdx": "^3.1.1",
+    "gray-matter": "^4.0.3",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "htmlhint": "^1.1.4",
-    "stylelint": "^16.10.0",
-    "stylelint-config-recommended": "^14.0.1"
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "stylelint": "^16.26.1",
+    "stylelint-config-recommended": "^14.0.1",
+    "typescript": "^5.9.3"
   }
 }

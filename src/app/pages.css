@@ -1,0 +1,440 @@
+/* ─────────────────────────────────────────
+   Componentes das rotas internas.
+   Mesma linguagem de style.css: só tokens de variables.css.
+   ───────────────────────────────────────── */
+
+/* ── IDIOMA ── */
+[data-l="en"],
+html[data-lang="en"] [data-l="pt"] {
+  display: none;
+}
+html[data-lang="en"] [data-l="en"] {
+  display: revert;
+}
+
+/* ── NAVEGAÇÃO ── */
+.nav-sep {
+  width: 1px;
+  height: 16px;
+  margin-inline: var(--space-2);
+  align-self: center;
+  background: var(--color-line-strong);
+}
+
+.nav-cta {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .nav-cta {
+    display: inline-flex;
+  }
+}
+
+/* ── CABEÇALHO DE PÁGINA ── */
+.page-head {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: calc(64px + clamp(40px, 7vw, 80px));
+  padding-bottom: var(--space-7);
+}
+
+.page-title {
+  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  max-width: 20ch;
+}
+
+.page-body {
+  padding-bottom: var(--section-y);
+}
+
+.more {
+  margin-top: var(--space-7);
+}
+
+.impact {
+  padding-top: var(--space-7);
+}
+
+/* ── CARDS ── */
+.card-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.card-grid > li {
+  display: grid;
+}
+
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-grid:not(.card-grid-2) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.card:has(.card-link):hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard);
+}
+
+/* O card inteiro é clicável */
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.draft {
+  margin-left: var(--space-2);
+  padding: 2px 8px;
+  border: 1px dashed var(--color-accent);
+  border-radius: var(--radius-sm);
+  color: var(--color-accent);
+}
+
+/* ── FILTROS & ABAS ── */
+.filters {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.filter-row,
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.filter-row .label {
+  min-width: 88px;
+}
+
+.tabs {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border);
+}
+
+.pill {
+  padding: 6px 14px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  color: var(--color-text-2);
+}
+
+.pill:hover {
+  background: var(--color-surface-2);
+}
+
+.pill[aria-pressed="true"],
+.pill[aria-selected="true"] {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.empty,
+.updated {
+  margin-top: var(--space-5);
+}
+
+.tag-link:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* ── SKILLS DETALHADAS ── */
+.skill-rows {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.skill-rows li {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+.skill-where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  font-size: var(--fs-small);
+  color: var(--color-text-3);
+}
+
+.skill-where .text-link {
+  font-weight: 400;
+  color: var(--color-text-2);
+}
+
+.skill-where .text-link:hover {
+  color: var(--color-accent);
+}
+
+.tl-summary {
+  color: var(--color-text);
+  max-width: 68ch;
+}
+
+.compact-list {
+  margin-top: var(--space-6);
+}
+
+.compact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: var(--border);
+}
+
+/* ── BRAG ── */
+.brag-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .brag-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.brag-grid .brag-entry {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-md);
+}
+
+.brag-entry {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.brag-action {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* ── ESTUDO DE CASO ── */
+.case {
+  display: grid;
+  gap: var(--space-7);
+}
+
+@media (min-width: 1024px) {
+  .case {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+}
+
+.case > * {
+  min-width: 0;
+}
+
+.case-side {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.case-side .project-visual {
+  aspect-ratio: auto;
+  min-height: 260px;
+}
+
+.case-side .project-links {
+  flex-wrap: wrap;
+}
+
+/* O painel lateral é estreito: diagramas empilham */
+.case-side .er {
+  flex-direction: column;
+  gap: 2px;
+}
+.case-side .er-edge {
+  flex-direction: column;
+  gap: 2px;
+}
+.case-side .er-edge::before,
+.case-side .er-edge::after {
+  width: 1px;
+  height: 6px;
+}
+.case-side .flow {
+  grid-template-columns: 1fr 1fr;
+}
+.case-side .flow-step:nth-child(2)::after {
+  display: none;
+}
+
+/* ── PROSA (Markdown / MDX) ── */
+.prose {
+  max-width: 68ch;
+  font-size: var(--fs-body-lg);
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.prose h2,
+.prose h3 {
+  font-family: var(--font-display);
+  color: var(--color-text);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: var(--space-7) 0 var(--space-3);
+}
+
+.prose h2 {
+  font-size: var(--fs-h3);
+}
+
+.prose h3 {
+  font-size: var(--fs-h4);
+}
+
+.prose > :first-child,
+.prose > div > :first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose pre,
+.prose blockquote,
+.prose-table {
+  margin-bottom: var(--space-4);
+}
+
+.prose ul {
+  list-style: disc;
+  padding-left: var(--space-5);
+}
+
+.prose ol {
+  list-style: decimal;
+  padding-left: var(--space-5);
+}
+
+.prose li + li {
+  margin-top: var(--space-2);
+}
+
+.prose .contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.prose strong {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--color-accent);
+  padding-left: var(--space-4);
+}
+
+.prose pre,
+.raw {
+  padding: var(--space-4);
+  background: var(--color-surface-2);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-code);
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.prose pre code,
+.raw code {
+  background: none;
+  padding: 0;
+}
+
+.raw {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prose-table {
+  overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.prose th,
+.prose td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border);
+  text-align: left;
+}
+
+/* ── PLAYBOOK / LAB / CONTATO ── */
+.playbook > * {
+  max-width: 920px;
+}
+
+.playbook-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.lab-skills {
+  margin-bottom: var(--space-7);
+}
+
+.contact-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+/* ── RODAPÉ COM CTA ── */
+.footer-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-bottom: var(--border);
+}
