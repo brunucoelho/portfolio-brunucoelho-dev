@@ -5,7 +5,7 @@ export function ContactCards({ links }: { links: Profile["links"] }) {
   return (
     <div className="cta-grid">
       <a className="cta-card cta-card-primary reveal" href={`mailto:${links.email}`}>
-        <span className="label">
+        <span className="bc-label">
           <T v={{ pt: "Tenho uma vaga · canal preferido", en: "I have a role · preferred channel" }} />
         </span>
         <span className="cta-title h3">
@@ -19,7 +19,7 @@ export function ContactCards({ links }: { links: Profile["links"] }) {
         </span>
       </a>
       <a className="cta-card reveal" href={links.linkedin} target="_blank" rel="noopener">
-        <span className="label">
+        <span className="bc-label">
           <T v={{ pt: "Vamos conectar", en: "Let’s connect" }} />
         </span>
         <span className="cta-title h3">

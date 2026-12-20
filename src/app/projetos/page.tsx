@@ -5,6 +5,7 @@ import { PageHead } from "@/components/ui/PageHead";
 import { Tags } from "@/components/ui/Tags";
 import { T } from "@/components/ui/T";
 import { getProjects } from "@/lib/content";
+import { term } from "@/lib/terms";
 
 export const metadata: Metadata = { title: "Projetos", description: "Projetos de engenharia de dados, analytics e modelagem." };
 
@@ -13,9 +14,9 @@ export default function Projects() {
     id: p.slug,
     facets: { domain: [p.domain], stack: p.stack },
     node: (
-      <article className="card">
-        <p className="label">
-          {p.domain}
+      <article className="bc-card card">
+        <p className="bc-label">
+          <T v={term(p.domain)} />
           {p.draft && <span className="draft">rascunho</span>}
         </p>
         <h2 className="h3">

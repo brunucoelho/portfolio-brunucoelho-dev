@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { Project } from "@/types/content";
 import { plain, T } from "@/components/ui/T";
+import { term } from "@/lib/terms";
 
 /** Diagramas decorativos dos projetos, descritos no frontmatter (`visual`). */
 export function ProjectVisual({ project }: { project: Project }) {
@@ -8,8 +9,8 @@ export function ProjectVisual({ project }: { project: Project }) {
   return (
     <div className="project-visual" aria-hidden="true">
       <div className="viz-head">
-        <span className="label">{project.repoName}</span>
-        <span className="label viz-fig">{project.domain}</span>
+        <span className="bc-label">{project.repoName}</span>
+        <span className="bc-label viz-fig"><T v={term(project.domain)} /></span>
       </div>
 
       {v.type === "dag" && (
@@ -26,7 +27,7 @@ export function ProjectVisual({ project }: { project: Project }) {
             {v.stats.map((stat) => (
               <div key={stat.value}>
                 <span className="viz-stat-num">{stat.value}</span>
-                <span className="label">
+                <span className="bc-label">
                   <T v={stat.label} />
                 </span>
               </div>
@@ -78,19 +79,19 @@ export function ProjectVisual({ project }: { project: Project }) {
       )}
 
       {v.type === "check" && (
-        <pre className="viz-code">
-          <code>
-            <span className="c-k">{v.title}</span>
+        <div className="bc-code">
+          <pre>
+            <span className="k">{v.title}</span>
             {"\n"}
-            <span className="c-dim">────────────────────────────</span>
+            <span className="c">────────────────────────────</span>
             {v.items.map((item) => (
               <Fragment key={plain(item)}>
                 {"\n"}
-                <span className="c-ok">✓</span> <T v={item} />
+                <span className="a">✓</span> <T v={item} />
               </Fragment>
             ))}
-          </code>
-        </pre>
+          </pre>
+        </div>
       )}
     </div>
   );

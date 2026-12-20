@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import type { Localized } from "@/types/content";
 import { facetValues, FILTER_THRESHOLD, hasValue } from "@/lib/filters";
+import { term } from "@/lib/terms";
 import { FilterPills } from "./FilterPills";
 import { T } from "./T";
 
@@ -41,7 +42,7 @@ export function FilterList({
             <FilterPills
               key={facet.key}
               label={facet.label}
-              pills={facetValues(items.map((i) => i.facets[facet.key] ?? [])).map((v) => ({ value: v, label: v }))}
+              pills={facetValues(items.map((i) => i.facets[facet.key] ?? [])).map((v) => ({ value: v, label: term(v) }))}
               active={active[facet.key] ?? null}
               onChange={(value) => setActive((prev) => ({ ...prev, [facet.key]: value }))}
             />

@@ -4,7 +4,7 @@ import { T } from "./T";
 export function PageHead({ eyebrow, title, lead }: { eyebrow: Localized; title: Localized; lead?: Localized }) {
   return (
     <header className="page-head container">
-      <p className="label">
+      <p className="bc-label">
         <T v={eyebrow} />
       </p>
       <h1 className="display page-title">
@@ -22,7 +22,7 @@ export function PageHead({ eyebrow, title, lead }: { eyebrow: Localized; title: 
 export function SectionHead({ n, eyebrow, title, id }: { n?: string; eyebrow: Localized; title: Localized; id?: string }) {
   return (
     <header className="section-head">
-      <p className="label eyebrow">
+      <p className="bc-label eyebrow">
         {n && (
           <>
             <span>{n}</span> —{" "}

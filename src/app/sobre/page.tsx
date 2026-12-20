@@ -32,7 +32,7 @@ export default function About() {
           <dl className="facts">
             {profile.facts.map((fact) => (
               <div className="fact" key={plain(fact.label)}>
-                <dt className="label">
+                <dt className="bc-label">
                   <T v={fact.label} />
                 </dt>
                 <dd>
@@ -49,26 +49,21 @@ export default function About() {
         </div>
 
         <div className="about-side">
-          <figure className="code-block">
-            <figcaption className="code-file">
-              <span className="code-dots" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="label">dim_profile.sql</span>
+          <figure className="bc-code">
+            <figcaption className="bc-code__head">
+              <span className="bc-code__file">dim_profile.sql</span>
             </figcaption>
             <pre>
               <code>
-                <span className="c-k">select</span>
+                <span className="k">select</span>
                 {"\n    "}
-                <span className="c-s">&apos;{profile.name}&apos;</span> <span className="c-k">as</span> name,
+                <span className="s">&apos;{profile.name}&apos;</span> <span className="k">as</span> name,
                 {"\n    "}
-                <span className="c-s">&apos;Goiânia, BR&apos;</span> <span className="c-k">as</span> base,
+                <span className="s">&apos;Goiânia, BR&apos;</span> <span className="k">as</span> base,
                 {"\n    "}
-                <span className="c-s">&apos;SQL · Python · dbt&apos;</span> <span className="c-k">as</span> stack,
+                <span className="s">&apos;SQL · Python · dbt&apos;</span> <span className="k">as</span> stack,
                 {"\n    "}
-                <span className="c-t">{String(profile.availability.open)}</span> <span className="c-k">as</span> open_to_work
+                <span className="a">{String(profile.availability.open)}</span> <span className="k">as</span> open_to_work
               </code>
             </pre>
           </figure>
@@ -81,13 +76,13 @@ export default function About() {
           <div className="exp-layout">
             <Timeline experiences={experiences} />
             <aside className="edu reveal" aria-labelledby="edu-title">
-              <p className="label" id="edu-title">
+              <p className="bc-label" id="edu-title">
                 <T v={{ pt: "Formação", en: "Education" }} />
               </p>
               <ul className="edu-list" role="list">
                 {getEducation().map((item) => (
                   <li className="edu-item" key={plain(item.title)}>
-                    <span className={item.ongoing ? "edu-status edu-status-ongoing label" : "edu-status label"}>
+                    <span className={item.ongoing ? "edu-status edu-status-ongoing bc-label" : "edu-status bc-label"}>
                       <T v={item.status} />
                     </span>
                     <h3 className="edu-name">
@@ -110,8 +105,8 @@ export default function About() {
             <SectionHead eyebrow={{ pt: "Certificações", en: "Certifications" }} title={{ pt: "Credenciais.", en: "Credentials." }} id="cert-title" />
             <div className="card-grid">
               {featured.map((cert) => (
-                <div className="card" key={cert.title}>
-                  <p className="label">
+                <div className="bc-card card" key={cert.title}>
+                  <p className="bc-label">
                     {cert.category} · {cert.date.slice(0, 4)}
                     {cert.draft && <span className="draft">rascunho</span>}
                   </p>
@@ -129,7 +124,7 @@ export default function About() {
               <ul className="compact-list" role="list">
                 {others.map((cert) => (
                   <li key={cert.title}>
-                    <span className="label">{cert.date.slice(0, 4)}</span>
+                    <span className="bc-label">{cert.date.slice(0, 4)}</span>
                     {cert.credentialUrl ? (
                       <a className="text-link" href={cert.credentialUrl} target="_blank" rel="noopener">
                         {cert.title}

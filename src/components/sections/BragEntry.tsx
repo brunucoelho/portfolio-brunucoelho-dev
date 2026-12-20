@@ -11,7 +11,7 @@ export const AXIS_LABELS: Record<BragAxis, Localized> = {
 export function BragEntry({ entry }: { entry: Brag["entries"][number] }) {
   return (
     <div className="brag-entry">
-      <p className="label">
+      <p className="bc-label">
         <T v={AXIS_LABELS[entry.axis]} />
       </p>
       <p className="brag-action">

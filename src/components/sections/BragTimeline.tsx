@@ -28,7 +28,7 @@ export function BragTimeline({ periods }: { periods: Brag[] }) {
       <ol className="timeline" role="list">
         {shown.map((period) => (
           <li className="tl-item" key={period.id}>
-            <p className="label tl-period">
+            <p className="bc-label tl-period">
               <T v={period.period} />
             </p>
             <h2 className="h4">

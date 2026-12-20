@@ -39,7 +39,7 @@ export default function Contact() {
             {getFaq().map((item, i) => (
               <details className="acc-item" key={plain(item.q)}>
                 <summary className="acc-btn">
-                  <span className="acc-n label">0{i + 1}</span>
+                  <span className="acc-n bc-label">0{i + 1}</span>
                   <span>
                     <T v={item.q} />
                   </span>

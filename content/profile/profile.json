@@ -52,9 +52,9 @@
     }
   ],
   "impact": [
-    { "value": "2M+", "label": { "pt": "registros processados por dia em pipeline com Airflow e dbt", "en": "records processed per day in an Airflow and dbt pipeline" } },
-    { "value": "−60%", "label": { "pt": "no tempo de atualização dos dashboards no Power BI", "en": "Power BI dashboard refresh time" } },
-    { "value": "2020", "label": { "pt": "automatizando processos e construindo dashboards desde então", "en": "automating processes and building dashboards ever since" } }
+    { "value": "2M+", "label": { "pt": "registros processados por dia em pipeline com Airflow e dbt na Equatorial Energia", "en": "records processed per day in an Airflow and dbt pipeline at Equatorial Energia" } },
+    { "value": "−60%", "label": { "pt": "no tempo de atualização dos dashboards no Power BI da Equatorial Energia", "en": "Power BI dashboard refresh time at Equatorial Energia" } },
+    { "value": "6+", "label": { "pt": "anos automatizando processos e construindo dashboards, desde 2020", "en": "years automating processes and building dashboards, since 2020" } }
   ],
   "links": {
     "email": "bruno-coelho@hotmail.com",

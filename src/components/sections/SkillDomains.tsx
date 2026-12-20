@@ -20,9 +20,8 @@ export function SkillDomains({
 }) {
   return (
     <div className="stack-grid">
-      {domains.map((group, i) => (
+      {domains.map((group) => (
         <div className="stack-group reveal" key={plain(group.domain)}>
-          <p className="label stack-n">{String.fromCharCode(65 + i)}</p>
           <h3 className="h4">
             <T v={group.domain} />
           </h3>

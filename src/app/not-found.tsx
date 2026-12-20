@@ -7,7 +7,7 @@ export default function NotFound() {
     <>
       <PageHead eyebrow="404" title={{ pt: "Página não encontrada.", en: "Page not found." }} />
       <div className="container page-body">
-        <Link className="btn btn-primary" href="/">
+        <Link className="bc-btn bc-btn--primary" href="/">
           <T v={{ pt: "Voltar ao início", en: "Back home" }} />
         </Link>
       </div>

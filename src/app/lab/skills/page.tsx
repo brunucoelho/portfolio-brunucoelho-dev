@@ -3,7 +3,9 @@ import Link from "next/link";
 import { FilterList } from "@/components/ui/FilterList";
 import { PageHead } from "@/components/ui/PageHead";
 import { Tags } from "@/components/ui/Tags";
+import { T } from "@/components/ui/T";
 import { getPlaybooks } from "@/lib/content";
+import { term } from "@/lib/terms";
 
 export const metadata: Metadata = { title: "skills.md", description: "Playbooks reutilizáveis em Markdown." };
 
@@ -12,17 +14,19 @@ export default function Playbooks() {
     id: p.slug,
     facets: { category: [p.category], tag: p.tags },
     node: (
-      <article className="card">
-        <p className="label">
-          {p.category}
+      <article className="bc-card card">
+        <p className="bc-label">
+          <T v={term(p.category)} />
           {p.draft && <span className="draft">rascunho</span>}
         </p>
         <h2 className="h4">
           <Link className="card-link" href={`/lab/skills/${p.slug}/`}>
-            {p.title}
+            <T v={p.title} />
           </Link>
         </h2>
-        <p>{p.description}</p>
+        <p>
+          <T v={p.description} />
+        </p>
         <Tags items={p.tags} small />
       </article>
     ),

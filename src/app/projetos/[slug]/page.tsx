@@ -7,6 +7,7 @@ import { PageHead } from "@/components/ui/PageHead";
 import { Tags } from "@/components/ui/Tags";
 import { plain, T } from "@/components/ui/T";
 import { getProjects } from "@/lib/content";
+import { term } from "@/lib/terms";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,7 +29,7 @@ export default async function CaseStudy(props: Props) {
 
   return (
     <>
-      <PageHead eyebrow={project.domain} title={project.title} lead={project.summary} />
+      <PageHead eyebrow={term(project.domain)} title={project.title} lead={project.summary} />
       <div className="container page-body case">
         <article className="prose">
           <div data-l={project.bodyEn ? "pt" : undefined}>
@@ -46,7 +47,7 @@ export default async function CaseStudy(props: Props) {
           <dl className="facts">
             {project.role && (
               <div className="fact">
-                <dt className="label">
+                <dt className="bc-label">
                   <T v={{ pt: "Papel", en: "Role" }} />
                 </dt>
                 <dd>
@@ -56,14 +57,14 @@ export default async function CaseStudy(props: Props) {
             )}
             {project.period && (
               <div className="fact">
-                <dt className="label">
+                <dt className="bc-label">
                   <T v={{ pt: "Período", en: "Period" }} />
                 </dt>
                 <dd>{project.period}</dd>
               </div>
             )}
             <div className="fact">
-              <dt className="label">Stack</dt>
+              <dt className="bc-label">Stack</dt>
               <dd>
                 <Tags items={project.stack} small />
               </dd>

@@ -23,7 +23,7 @@ Duas camadas:
 
 ```text
 content/        fonte única de verdade do conteúdo
-src/app/        rotas e estilos (variables.css = design tokens)
+src/app/        rotas e estilos (design tokens em design-system/)
 src/components/ ui/ · sections/ · layout/ · mdx/
 src/lib/        content.ts (leitura e validação) · filters.ts
 src/types/      content.ts (schemas Zod → tipos)

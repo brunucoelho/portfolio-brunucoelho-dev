@@ -7,7 +7,7 @@ export function Timeline({ experiences }: { experiences: Experience[] }) {
     <ol className="timeline" role="list">
       {experiences.map((job) => (
         <li className={job.endDate === "Atual" ? "tl-item tl-current reveal" : "tl-item reveal"} key={job.company}>
-          <p className="label tl-period">
+          <p className="bc-label tl-period">
             <T v={job.period} />
           </p>
           <h3 className="h4 tl-role">

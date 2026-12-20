@@ -77,10 +77,12 @@ export function getBrag(): s.Brag[] {
 }
 
 export function getPlaybooks(): s.Playbook[] {
-  return list("skills", /\.mdx?$/)
+  return list("skills", /(?<!\.en)\.mdx?$/)
     .map((f) => {
       const { meta, body, raw } = markdown(`skills/${f}`, s.playbookSchema);
-      return { ...meta, body, raw };
+      // Corpo em inglês opcional: mesmo nome com .en
+      const en = path.join(ROOT, "skills", f.replace(/\.(mdx?)$/, ".en.$1"));
+      return { ...meta, body, raw, bodyEn: fs.existsSync(en) ? fs.readFileSync(en, "utf8").trim() : undefined };
     })
     .filter(visible)
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));

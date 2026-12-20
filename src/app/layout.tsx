@@ -4,7 +4,10 @@ import { Header } from "@/components/layout/Header";
 import { Reveal } from "@/components/layout/Reveal";
 import { T } from "@/components/ui/T";
 import { getProfile } from "@/lib/content";
-import "./variables.css";
+import "../../design-system/tokens.css";
+import "../../design-system/bundle.css";
+import "../../design-system/web/tokens.web.css";
+import "../../design-system/web/bundle.web.css";
 import "./style.css";
 import "./pages.css";
 
@@ -25,20 +28,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F5F2E9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0E1116" },
-  ],
+  // Meta tag não lê variáveis CSS: repete --surface-canvas
+  themeColor: "#ffffff",
 };
 
-/* Tema e idioma antes do primeiro paint: evita flash do estado errado. */
+/* Idioma antes do primeiro paint: evita flash do estado errado. */
 const BOOT = `(function () {
   var d = document.documentElement;
   d.classList.add("js");
   var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  var t = get("bc-theme");
-  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  d.setAttribute("data-theme", t);
   var l = new URLSearchParams(location.search).get("lang") || get("bc-lang") || ((navigator.language || "pt").toLowerCase().indexOf("pt") === 0 ? "pt" : "en");
   if (l === "en") { d.dataset.lang = "en"; d.lang = "en-US"; }
 })();`;
@@ -51,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700&family=Funnel+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
       </head>

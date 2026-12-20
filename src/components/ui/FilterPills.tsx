@@ -19,14 +19,14 @@ export function FilterPills({
   const all: { value: string | null; label: Localized }[] = [{ value: null, label: { pt: "Todos", en: "All" } }, ...pills];
   return (
     <div className="filter-row" role="group">
-      <span className="label">
+      <span className="bc-label">
         <T v={label} />
       </span>
       {all.map((pill) => (
         <button
           key={pill.value ?? "*"}
           type="button"
-          className="pill"
+          className="bc-btn bc-btn--outline"
           aria-pressed={active === pill.value}
           onClick={() => onChange(pill.value)}
         >

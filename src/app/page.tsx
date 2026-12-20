@@ -1,20 +1,18 @@
 import Link from "next/link";
-import { BragEntry } from "@/components/sections/BragEntry";
-import { ContactCards } from "@/components/sections/ContactCards";
+import { ExperienceList } from "@/components/sections/ExperienceList";
 import { ProjectFeature } from "@/components/sections/ProjectFeature";
 import { SkillDomains } from "@/components/sections/SkillDomains";
 import { SectionHead } from "@/components/ui/PageHead";
 import { T } from "@/components/ui/T";
-import { getBrag, getExperiences, getPlaybooks, getProfile, getProjects, getSkillDomains } from "@/lib/content";
+import { getExperiences, getProfile, getProjects, getSkillDomains } from "@/lib/content";
 
-const MARQUEE = ["SQL", "Python", "dbt", "Airflow", "BigQuery", "Snowflake", "Apache Spark", "Power BI", "ETL / ELT", "PostgreSQL", "MySQL", "Docker"];
+const TECH = ["SQL", "Python", "dbt", "Airflow", "BigQuery", "Snowflake", "Apache Spark", "Power BI", "ETL / ELT", "PostgreSQL", "MySQL", "Docker"];
 
 export default function Home() {
   const profile = getProfile();
   const projects = getProjects();
   const featured = projects.filter((p) => p.featured).slice(0, 4);
-  const latestBrag = getBrag()[0];
-  const latestPlaybook = getPlaybooks()[0];
+  const experiences = getExperiences();
 
   return (
     <>
@@ -29,7 +27,7 @@ export default function Home() {
                 </span>
               </p>
             )}
-            <p className="label hero-eyebrow">{profile.roles.join(" · ")}</p>
+            <p className="bc-label hero-eyebrow">{profile.roles.join(" · ")}</p>
             <h1 className="display" id="hero-title">
               <T v={profile.headline} />
             </h1>
@@ -37,25 +35,22 @@ export default function Home() {
               <T v={profile.subheadline} />
             </p>
             <div className="hero-actions">
-              <Link href="/projetos/" className="btn btn-primary">
+              <Link href="/projetos/" className="bc-btn bc-btn--primary">
                 <T v={{ pt: "Ver projetos", en: "See projects" }} />
                 <span className="btn-arrow" aria-hidden="true">
                   →
                 </span>
               </Link>
-              <Link href="/sobre/" className="btn btn-secondary">
-                <T v={{ pt: "Ver trajetória", en: "See experience" }} />
-              </Link>
-              <Link href="/contato/" className="btn btn-secondary">
+              <Link href="/contato/" className="bc-btn bc-btn--secondary">
                 <T v={{ pt: "Falar comigo", en: "Get in touch" }} />
               </Link>
             </div>
             <ul className="hero-meta" role="list">
               <li>
-                <span className="label-inline">Base</span> <T v={profile.location} />
+                <span className="bc-label label-inline">Base</span> <T v={profile.location} />
               </li>
               <li>
-                <span className="label-inline">
+                <span className="bc-label label-inline">
                   <T v={{ pt: "Hoje", en: "Now" }} />
                 </span>{" "}
                 <T v={profile.current} />
@@ -64,14 +59,11 @@ export default function Home() {
           </div>
 
           <figure className="hero-figure">
-            <div className="photo-frame">
+            <div className="bc-media photo-frame">
               <img src="/images/photo1.png" alt={profile.photoAlt} width="1440" height="1440" fetchPriority="high" />
-              <span className="photo-corner label" aria-hidden="true">
-                BC—26
-              </span>
             </div>
             <figcaption className="fig-caption">
-              <span className="label">Fig. 01</span>
+              <span className="bc-label">Fig. 01</span>
               <span>
                 <T v={profile.photoCaption} />
               </span>
@@ -80,19 +72,21 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="marquee" aria-label="Tecnologias">
-        <div className="marquee-track">
-          {[false, true].map((copy) => (
-            <ul className="marquee-list" role="list" aria-hidden={copy || undefined} key={String(copy)}>
-              {MARQUEE.map((tech) => (
-                <li key={tech}>{tech}</li>
-              ))}
-            </ul>
+      <section className="tech container" aria-labelledby="tech-title">
+        <h2 className="bc-label" id="tech-title">
+          <T v={{ pt: "Tecnologias", en: "Technologies" }} />
+        </h2>
+        <ul className="tech-list" role="list">
+          {TECH.map((tech) => (
+            <li key={tech}>{tech}</li>
           ))}
-        </div>
-      </div>
+        </ul>
+      </section>
 
-      <section className="impact container" aria-label="Resumo de impacto">
+      <section className="impact container" aria-labelledby="impacto-title">
+        <h2 className="sr-only" id="impacto-title">
+          <T v={{ pt: "Resumo de impacto", en: "Impact summary" }} />
+        </h2>
         <ul className="stats" role="list">
           {profile.impact.map((item) => (
             <li className="stat" key={item.value}>
@@ -124,46 +118,41 @@ export default function Home() {
       <section className="section section-alt" aria-labelledby="stack-title">
         <div className="container">
           <SectionHead n="02" eyebrow="Stack" title={{ pt: "Da fonte à decisão.", en: "From source to decision." }} id="stack-title" />
-          <SkillDomains domains={getSkillDomains()} projects={projects} experiences={getExperiences()} />
+          <SkillDomains domains={getSkillDomains()} projects={projects} experiences={experiences} />
         </div>
       </section>
 
-      {(latestBrag || latestPlaybook) && (
-        <section className="section" aria-labelledby="lab-title">
-          <div className="container">
-            <SectionHead n="03" eyebrow={{ pt: "Bastidores", en: "Behind the scenes" }} title={{ pt: "Registro contínuo.", en: "An ongoing record." }} id="lab-title" />
-            <div className="card-grid">
-              {latestBrag?.entries.slice(0, 2).map((entry, i) => (
-                <div className="card" key={i}>
-                  <BragEntry entry={entry} />
-                  <Link className="text-link" href="/brag/">
-                    Brag document →
-                  </Link>
-                </div>
-              ))}
-              {latestPlaybook && (
-                <div className="card">
-                  <p className="label">Playbook · skills.md</p>
-                  <h3 className="h4">{latestPlaybook.title}</h3>
-                  <p>{latestPlaybook.description}</p>
-                  <Link className="text-link" href={`/lab/skills/${latestPlaybook.slug}/`}>
-                    <T v={{ pt: "Abrir", en: "Open" }} /> →
-                  </Link>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className="section section-alt" aria-labelledby="contato-title">
+      <section className="section" aria-labelledby="exp-title">
         <div className="container">
-          <header className="section-head">
-            <h2 className="display contact-title" id="contato-title">
-              <T v={{ pt: "Vamos conversar sobre *dados*?", en: "Shall we talk about *data*?" }} />
-            </h2>
-          </header>
-          <ContactCards links={profile.links} />
+          <SectionHead n="03" eyebrow={{ pt: "Experiência", en: "Experience" }} title={{ pt: "Por onde passei.", en: "Where I’ve worked." }} id="exp-title" />
+          <ExperienceList experiences={experiences} />
+          <p className="more">
+            <Link className="text-link" href="/sobre/">
+              <T v={{ pt: "Ver trajetória completa", en: "See full background" }} /> →
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="bc-band bc-band--navy bc-band--full" aria-labelledby="contato-title">
+        <div className="container">
+          <p className="bc-label bc-label--accent">
+            <T v={{ pt: "Contato", en: "Contact" }} />
+          </p>
+          <h2 className="h2 bc-band__title" id="contato-title">
+            <T v={{ pt: "Vamos conversar sobre *dados*?", en: "Shall we talk about *data*?" }} />
+          </h2>
+          <p className="bc-band__text">
+            <T v={profile.availability.detail} />
+          </p>
+          <div className="hero-actions">
+            <a className="bc-btn bc-btn--primary bc-btn--on-dark" href={`mailto:${profile.links.email}`}>
+              <T v={{ pt: "Enviar e-mail", en: "Send an email" }} />
+            </a>
+            <a className="bc-btn bc-btn--secondary bc-btn--on-dark" href={profile.links.linkedin} target="_blank" rel="noopener">
+              <T v={{ pt: "Conectar no LinkedIn", en: "Connect on LinkedIn" }} /> ↗
+            </a>
+          </div>
         </div>
       </section>
     </>

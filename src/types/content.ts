@@ -143,9 +143,9 @@ export const bragSchema = z.strictObject({
 });
 
 export const playbookSchema = z.strictObject({
-  title: z.string(),
+  title: localized,
   slug: z.string(),
-  description: z.string(),
+  description: localized,
   category: z.string(),
   updatedAt: date,
   tags,
@@ -187,6 +187,6 @@ export type ProjectMeta = z.infer<typeof projectSchema>;
 export type Project = ProjectMeta & { body: string; bodyEn?: string };
 export type BragAxis = (typeof bragAxes)[number];
 export type Brag = z.infer<typeof bragSchema> & { id: string };
-export type Playbook = z.infer<typeof playbookSchema> & { body: string; raw: string };
+export type Playbook = z.infer<typeof playbookSchema> & { body: string; bodyEn?: string; raw: string };
 export type Created = z.infer<typeof createdSchema> & { id: string };
 export type Reading = z.infer<typeof readingSchema> & { id: string };

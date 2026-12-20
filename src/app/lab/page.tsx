@@ -24,8 +24,8 @@ export default function Lab() {
         <>
           <div className="card-grid card-grid-2">
             {now.items.map((item) => (
-              <div className="card" key={plain(item.title)}>
-                <p className="label">
+              <div className="bc-card card" key={plain(item.title)}>
+                <p className="bc-label">
                   <T v={item.kind} />
                 </p>
                 <h2 className="h4">
@@ -37,7 +37,7 @@ export default function Lab() {
               </div>
             ))}
           </div>
-          <p className="label updated">
+          <p className="bc-label updated">
             <T v={{ pt: "Atualizado em", en: "Updated on" }} /> {now.updatedAt.split("-").reverse().join("/")}
           </p>
         </>
@@ -61,8 +61,8 @@ export default function Lab() {
             id: c.id,
             facets: { type: [c.type], tag: c.tags },
             node: (
-              <article className="card">
-                <p className="label">
+              <article className="bc-card card">
+                <p className="bc-label">
                   {c.type} · {c.platform} · {c.date.slice(0, 4)}
                   {draftBadge(c.draft)}
                 </p>
@@ -97,8 +97,8 @@ export default function Lab() {
             id: r.id,
             facets: { type: [r.type], status: [r.status], tag: r.tags },
             node: (
-              <article className="card">
-                <p className="label">
+              <article className="bc-card card">
+                <p className="bc-label">
                   {r.type} · {r.status === "lendo" ? "lendo" : "concluído"}
                   {draftBadge(r.draft)}
                 </p>
@@ -131,7 +131,7 @@ export default function Lab() {
       />
       <div className="container page-body">
         <p className="lab-skills">
-          <Link className="btn btn-secondary" href="/lab/skills/">
+          <Link className="bc-btn bc-btn--secondary" href="/lab/skills/">
             <T v={{ pt: "Biblioteca de skills.md", en: "skills.md library" }} />
             <span className="btn-arrow" aria-hidden="true">
               →

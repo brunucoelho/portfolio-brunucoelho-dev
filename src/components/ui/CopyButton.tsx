@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { T } from "./T";
 
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text, textEn }: { text: string; textEn?: string }) {
   const [state, setState] = useState<"idle" | "ok" | "error">("idle");
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(text);
+      const en = document.documentElement.dataset.lang === "en";
+      await navigator.clipboard.writeText((en && textEn) || text);
       setState("ok");
     } catch {
       setState("error");
@@ -23,7 +24,7 @@ export function CopyButton({ text }: { text: string }) {
   }[state];
 
   return (
-    <button type="button" className="btn btn-primary btn-sm" onClick={copy} aria-live="polite">
+    <button type="button" className="bc-btn bc-btn--primary" onClick={copy} aria-live="polite">
       <T v={label} />
     </button>
   );

@@ -1,7 +1,9 @@
 ---
-title: Adicionar conteúdo a um portfólio content-as-data
+title: { pt: "Adicionar conteúdo a um portfólio content-as-data", en: "Adding content to a content-as-data portfolio" }
 slug: adicionar-conteudo-portfolio
-description: Playbook para um agente de IA registrar projetos, entregas e leituras sem inventar informação.
+description:
+  pt: "Playbook para um agente de IA registrar projetos, entregas e leituras sem inventar informação."
+  en: "Playbook for an AI agent to log projects, deliveries and reading without making anything up."
 category: IA & Automação
 updatedAt: "2026-12-08"
 tags: [agentes, documentação, conteúdo]

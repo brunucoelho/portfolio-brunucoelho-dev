@@ -5,33 +5,56 @@ import { T } from "@/components/ui/T";
 export function Footer({ profile }: { profile: Profile }) {
   const { links } = profile;
   return (
-    <footer className="site-footer">
-      <div className="container footer-cta">
-        <p className="h3">
-          <T v={profile.availability.label} />.
-        </p>
-        <Link href="/contato/" className="btn btn-primary">
-          <T v={{ pt: "Falar comigo", en: "Get in touch" }} />
-          <span className="btn-arrow" aria-hidden="true">
-            →
-          </span>
-        </Link>
-      </div>
-      <div className="container footer-grid">
-        <div>
-          <p className="footer-name">{profile.name}</p>
-          <p className="footer-note">{profile.roles.join(" · ")}</p>
+    <footer className="bc-footer">
+      <div className="bc-footer__grid container">
+        <div className="bc-footer__intro">
+          <p className="bc-footer__brand">brunucoelho.dev</p>
+          <p>
+            <T v={profile.availability.label} />.
+          </p>
         </div>
-        <ul className="footer-links" role="list">
-          <li><a className="text-link" href={links.github} target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><a className="text-link" href={links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></li>
-          {links.instagram && <li><a className="text-link" href={links.instagram} target="_blank" rel="noopener">Instagram ↗</a></li>}
-          <li><a className="text-link" href={`mailto:${links.email}`}>E-mail</a></li>
-        </ul>
-        <p className="footer-copy label">© {new Date().getFullYear()} · brunucoelho.dev</p>
-        <a className="footer-top label" href="#topo">
-          <T v={{ pt: "Voltar ao topo ↑", en: "Back to top ↑" }} />
-        </a>
+        <div className="bc-footer__col">
+          <p className="bc-label bc-label--on-dark">Site</p>
+          <ul role="list">
+            <li>
+              <Link href="/projetos/">
+                <T v={{ pt: "Projetos", en: "Projects" }} />
+              </Link>
+            </li>
+            <li>
+              <Link href="/sobre/">
+                <T v={{ pt: "Sobre", en: "About" }} />
+              </Link>
+            </li>
+            <li>
+              <Link href="/lab/">Lab</Link>
+            </li>
+            <li>
+              <Link href="/brag/">Brag</Link>
+            </li>
+          </ul>
+        </div>
+        <div className="bc-footer__col">
+          <p className="bc-label bc-label--on-dark">
+            <T v={{ pt: "Contato", en: "Contact" }} />
+          </p>
+          <ul role="list">
+            <li><a href={`mailto:${links.email}`}>E-mail</a></li>
+            <li><a href={links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href={links.github} target="_blank" rel="noopener">GitHub ↗</a></li>
+            {links.instagram && <li><a href={links.instagram} target="_blank" rel="noopener">Instagram ↗</a></li>}
+          </ul>
+        </div>
+      </div>
+      <div className="container">
+        <div className="bc-footer__base">
+          <p>
+            © {new Date().getFullYear()} {profile.name}
+          </p>
+          <a href="#topo">
+            <T v={{ pt: "Voltar ao topo ↑", en: "Back to top ↑" }} />
+          </a>
+        </div>
       </div>
     </footer>
   );

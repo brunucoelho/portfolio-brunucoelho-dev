@@ -20,7 +20,7 @@ export function Tabs({ tabs }: { tabs: Tab[] }) {
             id={`tab-${tab.id}`}
             type="button"
             role="tab"
-            className="pill"
+            className="bc-btn bc-btn--outline"
             aria-selected={current === tab.id}
             aria-controls={`panel-${tab.id}`}
             onClick={() => setCurrent(tab.id)}
