@@ -1,0 +1,55 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>brunucoelho.dev</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface-canvas); color:var(--text-ink); font-family:var(--font-body); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .band { position:absolute; top:var(--space-xl); left:var(--space-xl); width:912px; height:112px; }
+  .band svg { display:block; width:912px; height:112px; }
+  .blk { rx:var(--radius-lg); }
+  .primary { fill:var(--brand-black); }
+  .espresso { fill:var(--brand-espresso); }
+  .orange { fill:var(--brand-orange); }
+  .navy { fill:var(--brand-navy); }
+  .latte { fill:var(--surface-latte); }
+  .dot { fill:var(--brand-orange); }
+  .words { position:absolute; left:var(--space-xl); right:var(--space-xl); bottom:var(--space-xl); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-size:64px; line-height:.95; font-weight:400; letter-spacing:-1.28px; color:var(--text-ink); white-space:nowrap; }
+  .tag { margin:var(--space-sm) 0 0 2px; font-size:14px; line-height:20px; color:var(--text-meta); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="band" aria-hidden="true">
+<svg viewBox="0 0 912 112" width="912" height="112">
+<!--
+  blocks      brand-black 280×112 · brand-espresso 240×112 · brand-orange 96×112 · brand-navy 176×112 · surface-latte 88×112 — ≈37% of 960×288; state-error stays out
+  arrangement a strip of unequal bands across the top (top-band skeleton: the name is too wide for its zone; the brand composes in full-width bands), space-sm gutters
+  pattern     dot grid in brand-orange over the brand-espresso block, from "precise, technical, mono": mono labels, code cards, an 8px grid — 9 × 4 dots
+  scales      heights 112 (14 × space-sm); gutters space-sm; dot pitch space-xl; corners radius-lg
+-->
+<rect class="primary blk" x="0" y="0" width="280" height="112" rx="22"/>
+<rect class="espresso blk" x="288" y="0" width="240" height="112" rx="22"/>
+<rect class="orange blk" x="536" y="0" width="96" height="112" rx="22"/>
+<rect class="navy blk" x="640" y="0" width="176" height="112" rx="22"/>
+<rect class="latte blk" x="824" y="0" width="88" height="112" rx="22"/>
+<g class="dots">
+<circle class="dot" cx="312" cy="20" r="2.5"/><circle class="dot" cx="336" cy="20" r="2.5"/><circle class="dot" cx="360" cy="20" r="2.5"/><circle class="dot" cx="384" cy="20" r="2.5"/><circle class="dot" cx="408" cy="20" r="2.5"/><circle class="dot" cx="432" cy="20" r="2.5"/><circle class="dot" cx="456" cy="20" r="2.5"/><circle class="dot" cx="480" cy="20" r="2.5"/><circle class="dot" cx="504" cy="20" r="2.5"/>
+<circle class="dot" cx="312" cy="44" r="2.5"/><circle class="dot" cx="336" cy="44" r="2.5"/><circle class="dot" cx="360" cy="44" r="2.5"/><circle class="dot" cx="384" cy="44" r="2.5"/><circle class="dot" cx="408" cy="44" r="2.5"/><circle class="dot" cx="432" cy="44" r="2.5"/><circle class="dot" cx="456" cy="44" r="2.5"/><circle class="dot" cx="480" cy="44" r="2.5"/><circle class="dot" cx="504" cy="44" r="2.5"/>
+<circle class="dot" cx="312" cy="68" r="2.5"/><circle class="dot" cx="336" cy="68" r="2.5"/><circle class="dot" cx="360" cy="68" r="2.5"/><circle class="dot" cx="384" cy="68" r="2.5"/><circle class="dot" cx="408" cy="68" r="2.5"/><circle class="dot" cx="432" cy="68" r="2.5"/><circle class="dot" cx="456" cy="68" r="2.5"/><circle class="dot" cx="480" cy="68" r="2.5"/><circle class="dot" cx="504" cy="68" r="2.5"/>
+<circle class="dot" cx="312" cy="92" r="2.5"/><circle class="dot" cx="336" cy="92" r="2.5"/><circle class="dot" cx="360" cy="92" r="2.5"/><circle class="dot" cx="384" cy="92" r="2.5"/><circle class="dot" cx="408" cy="92" r="2.5"/><circle class="dot" cx="432" cy="92" r="2.5"/><circle class="dot" cx="456" cy="92" r="2.5"/><circle class="dot" cx="480" cy="92" r="2.5"/><circle class="dot" cx="504" cy="92" r="2.5"/>
+</g>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">brunucoelho.dev</h1>
+<p class="tag">Dados, back-end com Java e carreira em tech.</p>
+</div>
+</div>
+</body>
+</html>

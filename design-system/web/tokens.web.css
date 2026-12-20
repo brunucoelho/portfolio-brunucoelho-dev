@@ -1,0 +1,60 @@
+/* Extensões da marca para o site. Motivo e origem de cada token em EXTENSIONS.md. */
+:root {
+  color-scheme: light;
+
+  /* Container e ritmo */
+  --container: 1280px;
+  --measure: 640px;
+  --gutter: clamp(20px, 2.5vw, var(--space-xxl));
+  --section-y: clamp(56px, 8vw, var(--space-section));
+
+  /* Tipografia: os estilos de tokens.json como variáveis, fluidos a partir de 26px */
+  --type-hero: clamp(2.75rem, 1.6rem + 4.88vw, 6rem);
+  --type-product: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --type-section-display: clamp(2.25rem, 1.72rem + 2.25vw, 3.75rem);
+  --type-section-heading: clamp(2rem, 1.65rem + 1.5vw, 3rem);
+  --type-card-heading: clamp(1.625rem, 1.49rem + 0.56vw, 2rem);
+  --type-feature: 1.5rem;
+  --type-lead: 1.125rem;
+  --type-body: 1rem;
+  --type-caption: 0.875rem;
+  --type-micro: 0.75rem;
+
+  --leading-display: 1;
+  --leading-heading: 1.2;
+  --leading-feature: 1.3;
+  --leading-lead: 1.4;
+  --leading-body: 1.5;
+  --leading-code: 1.6;
+
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.01em;
+  --tracking-label: 0.02em;
+
+  /* Traços e medidas de controle */
+  --line-width: 1px;
+  --line-width-strong: 2px;
+  --header-height: 64px;
+  --touch-target: 44px;
+  --size-dot: 8px;
+  --size-dash: 10px;
+  --size-ring: 36px;
+  --size-media-min: 240px;
+  --size-portrait-max: 420px;
+
+  /* Estados */
+  --hover-primary: color-mix(in srgb, var(--brand-black) 86%, var(--surface-canvas));
+  --hover-surface: var(--surface-latte);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 500ms;
+  --shift-reveal: 16px;
+
+  /* Camadas */
+  --z-nav: 100;
+  --z-skip: 200;
+}

@@ -1,0 +1,23 @@
+<!-- @dsCard group="Superfícies" height=310 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CodeCard — preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<div class="bc-demo">
+  <div class="bc-code" style="width:520px">
+    <div class="bc-code__head"><span class="bc-code__file">OrderService.java</span><span class="bc-code__status">idempotente</span></div>
+<pre><span class="c">// como um modelo incremental do dbt: unique_key = orderId</span>
+<span class="a">@Transactional</span>
+<span class="k">public</span> Order <span class="k">upsert</span>(Order order) {
+    <span class="k">return</span> repository.findById(order.id())
+        .map(existing -&gt; existing.merge(order))
+        .orElseGet(() -&gt; repository.save(order));
+}</pre>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* brunucoelho.dev — generated from tokens.json */
+:root, [data-theme="light"] {
+  --brand-black: #16181d;
+  --text-ink: #1e2229;
+  --brand-espresso: #2b1b12;
+  --brand-navy: #0b1b2e;
+  --brand-orange: #e76f00;
+  --brand-orange-soft: #f6c7a3;
+  --state-link: #1d5fd6;
+  --surface-canvas: #ffffff;
+  --surface-latte: #efe8df;
+  --surface-pale-orange: #fdf1e7;
+  --surface-pale-blue: #eef3fd;
+  --line-card: #f0f0f2;
+  --line-hairline: #d9dbe0;
+  --line-border: #e6e8ec;
+  --line-dark: #ffffff29;
+  --text-secondary: #4a4f58;
+  --text-meta: #626771;
+  --text-on-dark: #ffffff;
+  --text-on-black: var(--text-on-dark);
+  --text-on-dark-muted: #b4b9c2;
+  --text-on-orange: var(--brand-black);
+  --state-focus: #4a72e8;
+  --state-error: #b3261e;
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #4a72e8;
+}
+:root {
+  --space-xxs: 2px;
+  --space-xs: 6px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-xxl: 32px;
+  --space-section: 80px;
+  --social-gap: 40px;
+  --social-margin: 96px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 32px;
+  --radius-full: 9999px;
+  --font-display: "Space Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+.hero-display { font-family: var(--font-display); font-size: 96px; line-height: 1; font-weight: 400; letter-spacing: -1.92px; }
+.product-display { font-family: var(--font-display); font-size: 72px; line-height: 1; font-weight: 400; letter-spacing: -1.44px; }
+.section-display { font-family: var(--font-body); font-size: 60px; line-height: 1; font-weight: 400; letter-spacing: -1.2px; }
+.section-heading { font-family: var(--font-body); font-size: 48px; line-height: 1.2; font-weight: 400; letter-spacing: -0.48px; }
+.card-heading { font-family: var(--font-body); font-size: 32px; line-height: 1.2; font-weight: 400; letter-spacing: -0.32px; }
+.feature-heading { font-family: var(--font-body); font-size: 24px; line-height: 1.3; font-weight: 400; letter-spacing: 0px; }
+.body-large { font-family: var(--font-body); font-size: 18px; line-height: 1.4; font-weight: 400; letter-spacing: 0px; }
+.body { font-family: var(--font-body); font-size: 16px; line-height: 1.5; font-weight: 400; letter-spacing: 0px; }
+.button { font-family: var(--font-body); font-size: 14px; line-height: 1.71; font-weight: 500; letter-spacing: 0px; }
+.caption { font-family: var(--font-body); font-size: 14px; line-height: 1.4; font-weight: 400; letter-spacing: 0px; }
+.micro { font-family: var(--font-body); font-size: 12px; line-height: 1.4; font-weight: 400; letter-spacing: 0px; }
+.mono-label { font-family: var(--font-mono); font-size: 14px; line-height: 1.4; font-weight: 400; letter-spacing: 0.28px; }
+.code { font-family: var(--font-mono); font-size: 14px; line-height: 1.6; font-weight: 400; letter-spacing: 0px; }
+.social-hero { font-family: var(--font-display); font-size: 120px; line-height: 1; font-weight: 400; letter-spacing: -2.4px; }
+.social-title { font-family: var(--font-display); font-size: 88px; line-height: 1.05; font-weight: 400; letter-spacing: -1.76px; }
+.social-heading { font-family: var(--font-body); font-size: 56px; line-height: 1.15; font-weight: 400; letter-spacing: -0.56px; }
+.social-body { font-family: var(--font-body); font-size: 36px; line-height: 1.4; font-weight: 400; letter-spacing: 0px; }
+.social-meta { font-family: var(--font-body); font-size: 28px; line-height: 1.4; font-weight: 400; letter-spacing: 0px; }
+.social-label { font-family: var(--font-mono); font-size: 26px; line-height: 1.3; font-weight: 400; letter-spacing: 0.52px; }

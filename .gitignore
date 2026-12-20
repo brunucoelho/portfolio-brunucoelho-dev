@@ -21,6 +21,7 @@ pnpm-debug.log*
 # Arquivos do sistema
 .DS_Store
 Thumbs.db
+CLAUDE.md
 
 # Configurações de editor
 .vscode/

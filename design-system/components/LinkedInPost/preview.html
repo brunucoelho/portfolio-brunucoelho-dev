@@ -1,0 +1,47 @@
+<!-- @dsCard group="LinkedIn" height=620 width=1000 subtitle="1080 × 1350 · 4:5" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LinkedInPost — preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<div class="bc-stage">
+  <figure class="bc-fig">
+    <div class="bc-frame" style="--w:1080;--h:1350;--s:.4">
+      <div class="bc-art">
+        <div class="bc-art__top"><span class="social-label">Analytics engineering → backend</span><span class="social-label">01</span></div>
+        <div class="bc-art__body">
+          <h1 class="social-hero">What six years of data pipelines taught me about backend.</h1>
+          <p class="social-body is-muted">Idempotency, contracts and tests. Same ideas, different stack.</p>
+        </div>
+        <div class="bc-art__foot"><span class="social-meta"><b>Bruno Coelho</b></span><span class="social-label">brunucoelho.dev</span></div>
+      </div>
+    </div>
+    <figcaption>Texto · claro (surface-canvas)</figcaption>
+  </figure>
+  <figure class="bc-fig">
+    <div class="bc-frame" style="--w:1080;--h:1350;--s:.4">
+      <div class="bc-art bc-art--espresso">
+        <div class="bc-art__top"><span class="social-label is-accent">Java · Spring Boot</span><span class="social-label">02</span></div>
+        <div class="bc-art__body">
+          <h1 class="social-title">An incremental model is just an idempotent upsert.</h1>
+          <div class="bc-code">
+            <div class="bc-code__head"><span class="bc-code__file">OrderService.java</span><span class="bc-code__status">idempotent</span></div>
+<pre><span class="a">@Transactional</span>
+<span class="k">public</span> Order <span class="k">upsert</span>(Order order) {
+  <span class="k">return</span> repo.findById(order.id())
+    .map(o -&gt; o.merge(order))
+    .orElseGet(() -&gt; repo.save(order));
+}</pre>
+          </div>
+        </div>
+        <div class="bc-art__foot"><span class="social-meta"><b>Bruno Coelho</b></span><span class="social-label">brunucoelho.dev</span></div>
+      </div>
+    </div>
+    <figcaption>Código · escuro (brand-espresso)</figcaption>
+  </figure>
+</div>
+</body>
+</html>
