@@ -62,5 +62,5 @@
     "github": "https://github.com/brunucoelho",
     "instagram": "https://instagram.com/brunucoelho"
   },
-  "cv": { "ready": false, "pt": "/cv/curriculo-bruno-coelho-pt.pdf", "en": "/cv/bruno-coelho-resume-en.pdf" }
+  "cv": { "ready": true, "pt": "/cv/curriculo-bruno-coelho-pt.pdf", "en": "/cv/bruno-coelho-resume-en.pdf" }
 }

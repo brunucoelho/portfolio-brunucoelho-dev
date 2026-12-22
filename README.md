@@ -2,7 +2,7 @@
 
 Portfólio de Bruno Coelho — Analytics Engineer. Posicionado para vagas de **Analista de Dados, Analytics Engineer e Engenheiro de Dados**.
 
-Next.js (App Router) + TypeScript + MDX, exportado como site estático para o GitHub Pages.
+Next.js (App Router) + TypeScript + MDX, exportado como site estático e publicado na Vercel.
 
 ## Rodar
 
@@ -50,10 +50,8 @@ Copie um arquivo da mesma coleção e edite. O schema está em `src/types/conten
 - **Abas do Lab e seção de certificações** só aparecem quando há algo publicado.
 - **Idiomas:** um texto pode ser `"texto"` ou `{ "pt": "...", "en": "..." }`. O Lab é só em português.
 - **Skill ligada a projetos:** os nomes em `match` (hard-skills) precisam bater com `stack` (projetos) ou `skills` (experiência).
-- **Currículo:** substitua os PDFs em `public/cv/` (hoje são placeholders) e mude `cv.ready` para `true` em `profile.json`.
+- **Currículo:** para atualizar, substitua os PDFs em `public/cv/` mantendo os nomes. `cv.ready` em `profile.json` liga os links.
 
 ## Publicação
 
-Push na `main` dispara `.github/workflows/deploy.yml`.
-
-> Antes do primeiro merge: em **Settings → Pages → Build and deployment → Source**, selecione **GitHub Actions** e confirme o domínio `brunucoelho.dev`.
+A Vercel publica cada push na `main` em brunucoelho.dev e gera um preview para as outras branches. O `vercel.json` fixa o framework Next.js. O GitHub Actions só roda o lint (`.github/workflows/lint.yml`).
