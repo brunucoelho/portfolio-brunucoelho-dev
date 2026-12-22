@@ -6,7 +6,7 @@ export function ExperienceList({ experiences }: { experiences: Experience[] }) {
   return (
     <ul className="bc-rules bc-rules--period" role="list">
       {experiences.map((job) => (
-        <li key={job.company}>
+        <li key={job.startDate}>
           <div>
             <h3 className="bc-rules__title">
               <T v={job.role} /> · {job.company}

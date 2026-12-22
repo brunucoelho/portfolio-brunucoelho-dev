@@ -48,8 +48,8 @@ export function SkillDomains({
                   )}
                   {detailed && (inJobs.length > 0 || inProjects.length > 0) && (
                     <span className="skill-where">
-                      {inJobs.map((job) => (
-                        <span key={job.company}>{job.company}</span>
+                      {[...new Set(inJobs.map((job) => job.company))].map((company) => (
+                        <span key={company}>{company}</span>
                       ))}
                       {inProjects.map((p) => (
                         <Link className="text-link" key={p.slug} href={`/projetos/${p.slug}/`}>

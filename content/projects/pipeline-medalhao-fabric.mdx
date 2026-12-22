@@ -1,0 +1,47 @@
+---
+title: { pt: "Pipeline em Arquitetura Medalhão no Microsoft Fabric", en: "Medallion pipeline on Microsoft Fabric" }
+slug: pipeline-medalhao-fabric
+summary:
+  pt: "Na Equatorial Energia, mantenho o pipeline que leva os dados da ingestão ao modelo semântico dos relatórios, em camadas bronze, silver e gold."
+  en: "At Equatorial Energia, I maintain the pipeline that takes data from ingestion to the reports' semantic model, across bronze, silver and gold layers."
+featured: true
+order: 1
+domain: Engenharia de Dados
+repoName: equatorial · interno
+stack: [SQL, Python, dbt, Snowflake, Microsoft Fabric, Power BI, GitLab, ETL / ELT]
+highlights:
+  - { pt: "Pipeline principal que orquestra as camadas bronze, silver e gold, integradas ao Snowflake.", en: "Master pipeline orchestrating bronze, silver and gold layers, integrated with Snowflake." }
+  - { pt: "Cerca de 17 modelos dbt Core alimentam 36 relatórios no Power BI e no Microsoft Fabric.", en: "About 17 dbt Core models feed 36 Power BI / Microsoft Fabric reports." }
+  - { pt: "Cargas incrementais diárias em produção, com os projetos versionados no GitLab.", en: "Daily incremental loads in production, with projects version-controlled in GitLab." }
+visual:
+  type: dag
+  nodes: [bronze, silver, gold, Power BI]
+  stats:
+    - { value: "~17", label: { pt: "modelos dbt", en: "dbt models" } }
+    - { value: "36", label: { pt: "relatórios", en: "reports" } }
+---
+
+{/* Enriqueça quando puder: seu papel no desenho, os trade-offs que você avaliou e o que mudou para as áreas. */}
+
+## Contexto e problema
+
+Na Equatorial Energia, as áreas de Operações, Manutenção, Comercial e Perdas acompanham seus indicadores em relatórios no Power BI e no Microsoft Fabric. Esses relatórios dependem de cargas diárias.
+
+## Solução e arquitetura
+
+Um pipeline principal no Microsoft Fabric orquestra três camadas, integradas ao Snowflake:
+
+- **Bronze:** ingestão ELT.
+- **Silver:** transformações em notebook.
+- **Gold:** modelo semântico consumido pelos relatórios.
+
+## Ferramentas
+
+- **dbt Core** para os modelos no Snowflake, com testes e cargas incrementais.
+- **Notebooks no Fabric** para as transformações da camada silver.
+- **GitLab** para versionar todos os projetos.
+
+## Resultados
+
+- Cerca de **17 modelos dbt** alimentando **36 relatórios**.
+- Cargas incrementais diárias executadas e monitoradas em produção.

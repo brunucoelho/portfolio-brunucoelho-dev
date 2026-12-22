@@ -6,7 +6,7 @@ import { SectionHead } from "@/components/ui/PageHead";
 import { T } from "@/components/ui/T";
 import { getExperiences, getProfile, getProjects, getSkillDomains } from "@/lib/content";
 
-const TECH = ["SQL", "Python", "dbt", "Airflow", "BigQuery", "Snowflake", "Apache Spark", "Power BI", "ETL / ELT", "PostgreSQL", "MySQL", "Docker"];
+const TECH = ["SQL", "Python", "dbt", "Snowflake", "Microsoft Fabric", "Power BI", "Power Automate", "ETL / ELT", "Git", "GitLab", "MySQL", "Docker"];
 
 export default function Home() {
   const profile = getProfile();

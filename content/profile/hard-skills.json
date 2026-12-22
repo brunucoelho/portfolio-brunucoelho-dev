@@ -13,9 +13,10 @@
     "domain": { "pt": "Engenharia de Dados", "en": "Data Engineering" },
     "description": { "pt": "Mover, orquestrar e processar dados com previsibilidade.", "en": "Moving, orchestrating and processing data predictably." },
     "skills": [
-      { "name": "Airflow", "match": ["Airflow"] },
+      { "name": "Microsoft Fabric", "match": ["Microsoft Fabric"] },
       { "name": "ETL / ELT", "match": ["ETL / ELT"] },
-      { "name": "Apache Spark", "match": ["Apache Spark"] },
+      { "name": { "pt": "Arquitetura Medalhão", "en": "Medallion Architecture" } },
+      { "name": "Airflow", "match": ["Airflow"], "studying": true },
       { "name": { "pt": "Integração de fontes", "en": "Source integration" }, "match": ["Integração de fontes"] },
       { "name": "Docker", "match": ["Docker"] }
     ]
@@ -44,20 +45,20 @@
     "domain": { "pt": "Bancos & Warehouses", "en": "Databases & Warehouses" },
     "description": { "pt": "Onde os dados moram.", "en": "Where the data lives." },
     "skills": [
-      { "name": "BigQuery", "match": ["BigQuery"] },
       { "name": "Snowflake", "match": ["Snowflake"] },
-      { "name": "PostgreSQL" },
+      { "name": "SQL Server · Oracle", "match": ["Oracle"] },
       { "name": "MySQL", "match": ["MySQL"] },
-      { "name": "TOTVS RM", "match": ["TOTVS RM"] }
+      { "name": "SAP · TOTVS RM", "match": ["SAP", "TOTVS RM"] }
     ]
   },
   {
     "domain": { "pt": "Processo & Automação", "en": "Process & Automation" },
     "description": { "pt": "O que coloca a entrega para andar.", "en": "What keeps delivery moving." },
     "skills": [
-      { "name": "Git · GitHub" },
+      { "name": "Git · GitLab · GitHub", "match": ["Git", "GitLab"] },
       { "name": "Scrum", "match": ["Scrum"] },
       { "name": "RACI · SIPOC", "match": ["RACI · SIPOC"] },
+      { "name": "Power Automate", "match": ["Power Automate"] },
       { "name": "Power Apps · SharePoint", "match": ["Power Apps"] }
     ]
   }

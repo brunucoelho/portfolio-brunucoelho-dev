@@ -1,0 +1,17 @@
+{
+  "role": { "pt": "Analytics Engineer Sênior", "en": "Senior Analytics Engineer" },
+  "company": "Equatorial Energia",
+  "period": { "pt": "Mar 2026 — Presente", "en": "Mar 2026 — Present" },
+  "startDate": "2026-03",
+  "endDate": "Atual",
+  "location": "Goiânia, GO",
+  "summary": { "pt": "Modelos dbt no Snowflake e um pipeline em Arquitetura Medalhão no Microsoft Fabric para as áreas de uma distribuidora de energia.", "en": "dbt models on Snowflake and a Medallion Architecture pipeline on Microsoft Fabric for the business units of a power distribution company." },
+  "highlights": [
+    { "pt": "Sou responsável por cerca de 17 modelos dbt Core no Snowflake que alimentam 36 relatórios no Power BI e no Microsoft Fabric, usados por Operações, Manutenção, Comercial e Perdas.", "en": "Own ~17 dbt Core models on Snowflake that feed 36 Power BI / Microsoft Fabric reports used by Operations, Maintenance, Commercial and Energy Loss teams." },
+    { "pt": "Mantenho um pipeline em Arquitetura Medalhão no Microsoft Fabric: um pipeline principal orquestra as camadas bronze (ingestão ELT), silver (transformações em notebook) e gold (modelo semântico), integradas ao Snowflake.", "en": "Maintain a Medallion Architecture pipeline in Microsoft Fabric: a master pipeline orchestrating bronze (ELT ingestion), silver (notebook transformations) and gold (semantic model) layers integrated with Snowflake." },
+    { "pt": "Executo e monitoro as cargas incrementais diárias do dbt em produção, com todos os projetos versionados no GitLab.", "en": "Run and monitor daily incremental dbt loads in production, with all projects version-controlled in GitLab." },
+    { "pt": "Automatizei a atualização de relatórios, o monitoramento de tabelas e as solicitações de ajuste em relatórios com Python e Power Automate, eliminando 16 horas de trabalho manual.", "en": "Automated report refreshes, table monitoring and report change requests with Python and Power Automate, eliminating 16 hours of manual work." },
+    { "pt": "Mapeei mais de 3 processos de negócio (SIPOC, RACI) e os converti em 4 novos KPIs acompanhados pela liderança.", "en": "Mapped 3+ business processes (SIPOC, RACI) and translated them into 4 new KPIs tracked by leadership." }
+  ],
+  "skills": ["SQL", "dbt", "Snowflake", "Python", "Microsoft Fabric", "Power BI", "Power Automate", "GitLab", "RACI · SIPOC"]
+}

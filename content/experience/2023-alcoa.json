@@ -1,15 +1,15 @@
 {
-  "role": { "pt": "Estagiário de Desenvolvimento de Software", "en": "Software Development Intern" },
+  "role": { "pt": "Analista de Governança EHS", "en": "EHS Governance Analyst" },
   "company": "Alcoa",
-  "period": "Mar 2023 — Mar 2024",
+  "period": { "pt": "Mar 2023 — Abr 2024", "en": "Mar 2023 — Apr 2024" },
   "startDate": "2023-03",
-  "endDate": "2024-03",
+  "endDate": "2024-04",
   "location": "São Luís, MA",
-  "summary": { "pt": "Desenvolvimento de sistemas e automação de governança em um time ágil.", "en": "Systems development and governance automation in an agile team." },
+  "summary": { "pt": "Automação de relatórios e bases de governança de EHS em um ambiente industrial regulado.", "en": "Automated EHS governance reports and databases in a regulated industrial environment." },
   "highlights": [
-    { "pt": "Automatizei a governança de EHS com Power BI, Power Apps, Infield, Forms e SharePoint, reduzindo trabalho manual em diversas áreas.", "en": "Automated EHS governance with Power BI, Power Apps, Infield, Forms and SharePoint, reducing manual work across several areas." },
-    { "pt": "Desenvolvi APIs RESTful e sistemas alinhados aos objetivos de negócio, com foco em código testável e escalável.", "en": "Developed RESTful APIs and business-aligned systems, with a focus on testable, scalable code." },
-    { "pt": "Atuei em time Scrum (Planning, Daily, Review) com entregas previsíveis e alinhamento com stakeholders.", "en": "Worked in a Scrum team (Planning, Daily, Review) with predictable deliveries and stakeholder alignment." }
+    { "pt": "Automatizei relatórios de governança de EHS (Meio Ambiente, Saúde e Segurança) e a atualização de bases de dados em um ambiente industrial regulado.", "en": "Automated EHS (Environment, Health & Safety) governance reports and database updates in a regulated industrial environment." },
+    { "pt": "Desenvolvi soluções com Power BI, Power Apps, Power Automate, Microsoft Forms, SharePoint e Infield.", "en": "Built solutions with Power BI, Power Apps, Power Automate, Microsoft Forms, SharePoint and Infield." },
+    { "pt": "Acompanhei processos e automações junto às equipes de EHS e apoiei a criação de apresentações para a liderança.", "en": "Followed up on processes and automations across EHS teams and supported the creation of EHS leadership presentations." }
   ],
-  "skills": ["SQL", "Python", "Java", "Power BI", "Power Apps", "Scrum"]
+  "skills": ["SQL", "Python", "Power BI", "Power Automate", "Power Apps", "Oracle", "Microsoft Fabric"]
 }

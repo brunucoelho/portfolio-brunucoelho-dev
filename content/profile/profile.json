@@ -7,12 +7,12 @@
     "en": "I turn raw data into *decisions* you can trust."
   },
   "subheadline": {
-    "pt": "SQL, Python, dbt e Airflow para modelar, orquestrar e entregar dados que a gestão realmente usa — com métricas documentadas e rastreáveis.",
-    "en": "SQL, Python, dbt and Airflow to model, orchestrate and deliver data that leadership actually uses — with documented, traceable metrics."
+    "pt": "SQL, Python, dbt e Snowflake para modelar, transformar e entregar dados que a gestão realmente usa — com métricas documentadas e rastreáveis.",
+    "en": "SQL, Python, dbt and Snowflake to model, transform and deliver data that leadership actually uses — with documented, traceable metrics."
   },
   "roles": ["Analytics Engineer", "Data Analyst", "Data Engineer"],
   "seoTitle": "Bruno Coelho — Analytics Engineer · Dados",
-  "seoDescription": "Bruno Coelho — Analytics Engineer. SQL, Python, dbt, Airflow, BigQuery, Snowflake e Power BI. Análise de dados, analytics engineering e engenharia de dados.",
+  "seoDescription": "Bruno Coelho — Analytics Engineer. SQL, Python, dbt, Snowflake, Microsoft Fabric e Power BI. Análise de dados, analytics engineering e engenharia de dados.",
   "photoAlt": "Retrato de Bruno Coelho, de camiseta escura, olhando para o lado",
   "photoCaption": {
     "pt": "Bruno Coelho — engenheiro de formação, dados por escolha.",
@@ -26,15 +26,15 @@
       "en": "Data Analyst, Analytics Engineer and Data Engineer roles. Remote or hybrid; open to discussing relocation."
     }
   },
-  "current": "Analytics Engineer @ Equatorial Energia",
+  "current": { "pt": "Analytics Engineer Sênior @ Equatorial Energia", "en": "Senior Analytics Engineer @ Equatorial Energia" },
   "bio": [
     {
       "pt": "Comecei na engenharia civil, onde automatizar planilhas e dashboards virou meu atalho favorito. Daí para os dados foi um passo: modelei bancos, construí pipelines e transformei números em decisões para a alta gestão de uma distribuidora de energia.",
       "en": "I started out in civil engineering, where automating spreadsheets and dashboards became my favorite shortcut. Moving into data was a small step: I modeled databases, built pipelines and turned numbers into decisions for the leadership of a power distribution company."
     },
     {
-      "pt": "Hoje trabalho onde dado, engenharia e negócio se encontram. A passagem por desenvolvimento de software me deu hábitos que levo para cada pipeline: versionamento, código legível e integridade garantida na origem.",
-      "en": "Today I work where data, engineering and business meet. My time in software development gave me habits I bring to every pipeline: version control, readable code and integrity enforced at the source."
+      "pt": "Hoje trabalho onde dado, engenharia e negócio se encontram. Os projetos em Java e o MBA em Engenharia de Software me deram hábitos que levo para cada pipeline: versionamento, código legível e integridade garantida na origem.",
+      "en": "Today I work where data, engineering and business meet. My Java projects and an MBA in Software Engineering gave me habits I bring to every pipeline: version control, readable code and integrity enforced at the source."
     }
   ],
   "facts": [
@@ -48,13 +48,13 @@
     { "label": { "pt": "Base", "en": "Based in" }, "value": { "pt": "Goiânia, GO — aberto a remoto", "en": "Goiânia, Brazil — open to remote" } },
     {
       "label": { "pt": "Foco atual", "en": "Current focus" },
-      "value": { "pt": "Modelagem de dados, SQL, dbt, orquestração e BI", "en": "Data modeling, SQL, dbt, orchestration and BI" }
+      "value": { "pt": "Modelagem de dados, SQL, dbt, Snowflake e Microsoft Fabric", "en": "Data modeling, SQL, dbt, Snowflake and Microsoft Fabric" }
     }
   ],
   "impact": [
-    { "value": "2M+", "label": { "pt": "registros processados por dia em pipeline com Airflow e dbt na Equatorial Energia", "en": "records processed per day in an Airflow and dbt pipeline at Equatorial Energia" } },
-    { "value": "−60%", "label": { "pt": "no tempo de atualização dos dashboards no Power BI da Equatorial Energia", "en": "Power BI dashboard refresh time at Equatorial Energia" } },
-    { "value": "6+", "label": { "pt": "anos automatizando processos e construindo dashboards, desde 2020", "en": "years automating processes and building dashboards, since 2020" } }
+    { "value": "36", "label": { "pt": "relatórios no Power BI e no Microsoft Fabric alimentados pelos meus modelos dbt na Equatorial Energia", "en": "Power BI and Microsoft Fabric reports fed by my dbt models at Equatorial Energia" } },
+    { "value": "−52%", "label": { "pt": "no tempo de atualização dos dashboards que entreguei na Equatorial Energia", "en": "refresh time on the dashboards I delivered at Equatorial Energia" } },
+    { "value": "16 h", "label": { "pt": "de trabalho manual eliminadas com automações em Python e Power Automate", "en": "of manual work eliminated with Python and Power Automate automations" } }
   ],
   "links": {
     "email": "bruno-coelho@hotmail.com",

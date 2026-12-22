@@ -5,11 +5,11 @@
   },
   {
     "q": { "pt": "Qual é a sua experiência com dados no dia a dia?", "en": "What is your day-to-day data experience?" },
-    "a": { "pt": "Na Equatorial Energia, desde junho de 2024, lidero projetos analíticos e entrego dashboards e relatórios para a alta gestão. Antes, no IADVH, modelei bancos, integrei fontes e extraí dados do TOTVS RM.", "en": "At Equatorial Energia, since June 2024, I lead analytics projects and deliver dashboards and reports to senior leadership. Before that, at IADVH, I modeled databases, integrated sources and extracted data from TOTVS RM." }
+    "a": { "pt": "Na Equatorial Energia, desde junho de 2025, cuido de modelos dbt no Snowflake e de um pipeline em Arquitetura Medalhão no Microsoft Fabric que alimentam relatórios de várias áreas. Antes, no IADVH, estruturei bancos de dados, fluxos de coleta e relatórios gerenciais.", "en": "At Equatorial Energia, since June 2025, I own dbt models on Snowflake and a Medallion Architecture pipeline on Microsoft Fabric that feed reports for several teams. Before that, at IADVH, I designed databases, data collection flows and management reports." }
   },
   {
-    "q": { "pt": "O que a passagem por desenvolvimento de software agrega?", "en": "What does your software development background add?" },
-    "a": { "pt": "No estágio na Alcoa criei APIs RESTful em um time Scrum, e meus projetos em Java exercitam transações e schema versionado. Isso se traduz em pipelines com versionamento, código legível e cuidado com integridade.", "en": "As an intern at Alcoa I built RESTful APIs in a Scrum team, and my Java projects exercise transactions and versioned schemas. That translates into pipelines with version control, readable code and care for integrity." }
+    "q": { "pt": "O que a base em engenharia de software agrega?", "en": "What does your software engineering background add?" },
+    "a": { "pt": "Meus projetos em Java exercitam transações e schema versionado, e estou cursando um MBA em Engenharia de Software. Isso se traduz em pipelines com versionamento, código legível e cuidado com integridade.", "en": "My Java projects exercise transactions and versioned schemas, and I am taking an MBA in Software Engineering. That translates into pipelines with version control, readable code and care for integrity." }
   },
   {
     "q": { "pt": "Qual seu nível de inglês?", "en": "What is your English level?" },

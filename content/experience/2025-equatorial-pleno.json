@@ -1,0 +1,16 @@
+{
+  "role": { "pt": "Analytics Engineer Pleno", "en": "Analytics Engineer (Mid-level)" },
+  "company": "Equatorial Energia",
+  "period": { "pt": "Jun 2025 — Mar 2026", "en": "Jun 2025 — Mar 2026" },
+  "startDate": "2025-06",
+  "endDate": "2026-03",
+  "location": "Goiânia, GO",
+  "summary": { "pt": "Modelos dimensionais e dashboards de ponta a ponta para as áreas e a alta liderança.", "en": "Dimensional models and end-to-end dashboards for business units and senior leadership." },
+  "highlights": [
+    { "pt": "Construí mais de 12 modelos dimensionais para Operações, Comercial, Perdas, CAPEX e OPEX, substituindo extrações manuais e planilhas legadas.", "en": "Built 12+ dimensional models for Operations, Commercial, Energy Loss, CAPEX and OPEX, replacing manual extractions and legacy spreadsheets." },
+    { "pt": "Entreguei mais de 9 dashboards no Power BI de ponta a ponta, do levantamento de requisitos à modelagem semântica, reduzindo o tempo de atualização em 52% e aumentando a adoção pelas áreas.", "en": "Delivered 9+ end-to-end Power BI dashboards, from requirements gathering to semantic modeling, cutting refresh time by 52% and increasing business adoption." },
+    { "pt": "Mantive e refatorei relatórios e pipelines de dados existentes, aumentando a confiabilidade das informações e eliminando 12 horas por semana de retrabalho manual.", "en": "Maintained and refactored existing reports and data pipelines, improving data reliability and eliminating 12 hours/week of manual rework." },
+    { "pt": "Consolidei relatórios executivos de indicadores entregues diretamente ao CEO e à alta liderança.", "en": "Consolidated executive KPI reports delivered directly to the CEO and senior leadership." }
+  ],
+  "skills": ["SQL", "dbt", "Snowflake", "Python", "Microsoft Fabric", "Power BI", "Modelagem de dados", "Git", "SAP"]
+}

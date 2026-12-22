@@ -1,0 +1,22 @@
+## Context and problem
+
+At Equatorial Energia, the Operations, Maintenance, Commercial and Energy Loss teams track their metrics in Power BI and Microsoft Fabric reports. Those reports depend on daily loads.
+
+## Solution and architecture
+
+A master pipeline in Microsoft Fabric orchestrates three layers, integrated with Snowflake:
+
+- **Bronze:** ELT ingestion.
+- **Silver:** notebook transformations.
+- **Gold:** semantic model consumed by the reports.
+
+## Tools
+
+- **dbt Core** for the models on Snowflake, with tests and incremental loads.
+- **Fabric notebooks** for the silver-layer transformations.
+- **GitLab** to version-control every project.
+
+## Results
+
+- About **17 dbt models** feeding **36 reports**.
+- Daily incremental loads run and monitored in production.
