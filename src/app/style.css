@@ -358,11 +358,11 @@ code {
   flex-shrink: 0;
 }
 
-/* ── TECNOLOGIAS ── */
+/* ── TECNOLOGIAS: rótulo fixo + faixa infinita de ícones ── */
 .tech {
   display: grid;
   gap: var(--space-lg);
-  align-items: baseline;
+  align-items: center;
 }
 
 @media (min-width: 1024px) {
@@ -371,13 +371,97 @@ code {
   }
 }
 
-.tech-list {
+.tech-marquee {
+  overflow: hidden;
+  padding-block: var(--space-sm) var(--space-xl);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.tech-rail {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm) var(--space-xxl);
-  font-size: var(--type-lead);
-  line-height: var(--leading-lead);
+  width: max-content;
+  animation: tech-scroll 40s linear infinite;
+}
+
+.tech-marquee:hover .tech-rail,
+.tech-marquee:focus-within .tech-rail {
+  animation-play-state: paused;
+}
+
+/* padding-right = gap, para a emenda entre as duas cópias ficar igual aos outros espaços */
+.tech-track {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  padding: 0 56px 0 0;
+  list-style: none;
+}
+
+.tech-item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text-meta);
+  opacity: 0.7;
+  transition:
+    color var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.tech-item svg {
+  width: 32px;
+  height: 32px;
+}
+
+.tech-item:hover {
+  color: var(--brand-orange);
+  opacity: 1;
+}
+
+.tech-name {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--type-micro);
+  letter-spacing: var(--tracking-label);
   color: var(--text-ink);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.tech-item:hover .tech-name {
+  opacity: 1;
+}
+
+@keyframes tech-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Sem movimento: a faixa vira uma grade parada e a cópia some */
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .tech-rail {
+    width: auto;
+  }
+  .tech-track {
+    flex-wrap: wrap;
+    gap: var(--space-xl) 40px;
+    padding: 0;
+  }
+  .tech-track[aria-hidden] {
+    display: none;
+  }
 }
 
 /* ── PROJETOS ── */
@@ -1093,4 +1177,22 @@ code {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ── CONTATO (faixa navy da home): ~20% mais baixa, fontes na mesma proporção ── */
+.bc-band.contact-band {
+  padding-block: calc(var(--section-y) * 0.7);
+}
+
+.contact-band .bc-band__title {
+  margin-block: var(--space-md);
+  font-size: calc(var(--type-section-heading) * 0.8);
+}
+
+.contact-band .bc-band__text {
+  font-size: calc(var(--type-lead) * 0.9);
+}
+
+.contact-band .hero-actions {
+  margin-top: var(--space-xl);
 }

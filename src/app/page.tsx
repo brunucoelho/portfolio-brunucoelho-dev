@@ -2,11 +2,10 @@ import Link from "next/link";
 import { ExperienceList } from "@/components/sections/ExperienceList";
 import { ProjectFeature } from "@/components/sections/ProjectFeature";
 import { SkillDomains } from "@/components/sections/SkillDomains";
+import { TechMarquee } from "@/components/sections/TechMarquee";
 import { SectionHead } from "@/components/ui/PageHead";
 import { T } from "@/components/ui/T";
 import { getExperiences, getProfile, getProjects, getSkillDomains } from "@/lib/content";
-
-const TECH = ["SQL", "Python", "dbt", "Snowflake", "Microsoft Fabric", "Power BI", "Power Automate", "ETL / ELT", "Git", "GitLab", "MySQL", "Docker"];
 
 export default function Home() {
   const profile = getProfile();
@@ -72,16 +71,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="tech container" aria-labelledby="tech-title">
-        <h2 className="bc-label" id="tech-title">
-          <T v={{ pt: "Tecnologias", en: "Technologies" }} />
-        </h2>
-        <ul className="tech-list" role="list">
-          {TECH.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
-        </ul>
-      </section>
+      <TechMarquee />
 
       <section className="impact container" aria-labelledby="impacto-title">
         <h2 className="sr-only" id="impacto-title">
@@ -134,7 +124,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bc-band bc-band--navy bc-band--full" aria-labelledby="contato-title">
+      <section className="bc-band bc-band--navy bc-band--full contact-band" aria-labelledby="contato-title">
         <div className="container">
           <p className="bc-label bc-label--accent">
             <T v={{ pt: "Contato", en: "Contact" }} />
